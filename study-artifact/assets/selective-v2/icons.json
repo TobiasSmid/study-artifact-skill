@@ -1,0 +1,3399 @@
+{
+ "about": "Selective V2 icon set. 24px grid, 1.75 line, square line ends and sharp joins, straight for structure and curved only for things that are round in the world, dots for pupils, knobs and states. Use by name: <i class=\"sel-icon sel-i-NAME\"></i>, <Selective2.Icon name=\"NAME\" />, or assets/Icons/NAME.svg.",
+ "count": 321,
+ "categories": [
+  "Direction",
+  "Actions",
+  "Content",
+  "Time",
+  "Data",
+  "People",
+  "Security",
+  "Status",
+  "Media",
+  "Appearance",
+  "Commerce",
+  "Text",
+  "Devices",
+  "Travel",
+  "Life",
+  "Nature",
+  "Reactions"
+ ],
+ "icons": [
+  {
+   "name": "arrow-left",
+   "category": "Direction",
+   "tags": [
+    "back",
+    "previous",
+    "west"
+   ]
+  },
+  {
+   "name": "arrow-right",
+   "category": "Direction",
+   "tags": [
+    "forward",
+    "next",
+    "east",
+    "go",
+    "open"
+   ]
+  },
+  {
+   "name": "arrow-up",
+   "category": "Direction",
+   "tags": [
+    "up",
+    "north",
+    "increase"
+   ]
+  },
+  {
+   "name": "arrow-down",
+   "category": "Direction",
+   "tags": [
+    "down",
+    "south",
+    "decrease"
+   ]
+  },
+  {
+   "name": "arrow-up-right",
+   "category": "Direction",
+   "tags": [
+    "external",
+    "out",
+    "open",
+    "elsewhere"
+   ]
+  },
+  {
+   "name": "arrow-down-left",
+   "category": "Direction",
+   "tags": [
+    "incoming",
+    "in",
+    "receive"
+   ]
+  },
+  {
+   "name": "chevron-left",
+   "category": "Direction",
+   "tags": [
+    "previous",
+    "back",
+    "collapse"
+   ]
+  },
+  {
+   "name": "chevron-right",
+   "category": "Direction",
+   "tags": [
+    "next",
+    "forward",
+    "expand"
+   ]
+  },
+  {
+   "name": "chevron-up",
+   "category": "Direction",
+   "tags": [
+    "collapse",
+    "up",
+    "close"
+   ]
+  },
+  {
+   "name": "chevron-down",
+   "category": "Direction",
+   "tags": [
+    "expand",
+    "down",
+    "open",
+    "menu"
+   ]
+  },
+  {
+   "name": "chevrons-up-down",
+   "category": "Direction",
+   "tags": [
+    "select",
+    "sort",
+    "order",
+    "dropdown"
+   ]
+  },
+  {
+   "name": "chevrons-left",
+   "category": "Direction",
+   "tags": [
+    "first",
+    "start",
+    "rewind"
+   ]
+  },
+  {
+   "name": "chevrons-right",
+   "category": "Direction",
+   "tags": [
+    "last",
+    "end",
+    "skip"
+   ]
+  },
+  {
+   "name": "undo",
+   "category": "Direction",
+   "tags": [
+    "undo",
+    "back",
+    "revert"
+   ]
+  },
+  {
+   "name": "redo",
+   "category": "Direction",
+   "tags": [
+    "redo",
+    "forward"
+   ]
+  },
+  {
+   "name": "refresh",
+   "category": "Direction",
+   "tags": [
+    "refresh",
+    "repeat",
+    "reload",
+    "recurring",
+    "sync"
+   ]
+  },
+  {
+   "name": "plus",
+   "category": "Actions",
+   "tags": [
+    "add",
+    "new",
+    "create"
+   ]
+  },
+  {
+   "name": "minus",
+   "category": "Actions",
+   "tags": [
+    "remove",
+    "subtract",
+    "less"
+   ]
+  },
+  {
+   "name": "close",
+   "category": "Actions",
+   "tags": [
+    "close",
+    "dismiss",
+    "cancel",
+    "clear",
+    "x"
+   ]
+  },
+  {
+   "name": "check",
+   "category": "Actions",
+   "tags": [
+    "done",
+    "ok",
+    "complete",
+    "confirm",
+    "tick"
+   ]
+  },
+  {
+   "name": "check-all",
+   "category": "Actions",
+   "tags": [
+    "all",
+    "done",
+    "read",
+    "received"
+   ]
+  },
+  {
+   "name": "edit",
+   "category": "Actions",
+   "tags": [
+    "edit",
+    "write",
+    "pencil",
+    "change",
+    "rename"
+   ]
+  },
+  {
+   "name": "trash",
+   "category": "Actions",
+   "tags": [
+    "delete",
+    "remove",
+    "bin",
+    "discard"
+   ]
+  },
+  {
+   "name": "copy",
+   "category": "Actions",
+   "tags": [
+    "copy",
+    "duplicate",
+    "clone"
+   ]
+  },
+  {
+   "name": "clipboard",
+   "category": "Actions",
+   "tags": [
+    "paste",
+    "clipboard",
+    "board"
+   ]
+  },
+  {
+   "name": "download",
+   "category": "Actions",
+   "tags": [
+    "download",
+    "save",
+    "get",
+    "export"
+   ]
+  },
+  {
+   "name": "upload",
+   "category": "Actions",
+   "tags": [
+    "upload",
+    "import",
+    "send",
+    "file"
+   ]
+  },
+  {
+   "name": "share",
+   "category": "Actions",
+   "tags": [
+    "share",
+    "send",
+    "out",
+    "connect"
+   ]
+  },
+  {
+   "name": "link",
+   "category": "Actions",
+   "tags": [
+    "link",
+    "url",
+    "chain",
+    "attach",
+    "connect"
+   ]
+  },
+  {
+   "name": "external",
+   "category": "Actions",
+   "tags": [
+    "open",
+    "external",
+    "new",
+    "window"
+   ]
+  },
+  {
+   "name": "search",
+   "category": "Actions",
+   "tags": [
+    "search",
+    "find",
+    "lookup",
+    "magnify"
+   ]
+  },
+  {
+   "name": "filter",
+   "category": "Actions",
+   "tags": [
+    "filter",
+    "funnel",
+    "narrow"
+   ]
+  },
+  {
+   "name": "sort",
+   "category": "Actions",
+   "tags": [
+    "sort",
+    "order",
+    "arrange"
+   ]
+  },
+  {
+   "name": "send",
+   "category": "Actions",
+   "tags": [
+    "send",
+    "submit",
+    "message",
+    "plane"
+   ]
+  },
+  {
+   "name": "attach",
+   "category": "Actions",
+   "tags": [
+    "attach",
+    "clip",
+    "file",
+    "add"
+   ]
+  },
+  {
+   "name": "save",
+   "category": "Actions",
+   "tags": [
+    "save",
+    "disk",
+    "store"
+   ]
+  },
+  {
+   "name": "pin",
+   "category": "Actions",
+   "tags": [
+    "pin",
+    "fix",
+    "keep",
+    "stick"
+   ]
+  },
+  {
+   "name": "star",
+   "category": "Actions",
+   "tags": [
+    "star",
+    "favourite",
+    "favorite",
+    "rate"
+   ]
+  },
+  {
+   "name": "bookmark",
+   "category": "Actions",
+   "tags": [
+    "bookmark",
+    "save",
+    "later"
+   ]
+  },
+  {
+   "name": "archive",
+   "category": "Actions",
+   "tags": [
+    "archive",
+    "store",
+    "box"
+   ]
+  },
+  {
+   "name": "expand",
+   "category": "Actions",
+   "tags": [
+    "expand",
+    "fullscreen",
+    "maximize",
+    "enlarge"
+   ]
+  },
+  {
+   "name": "collapse",
+   "category": "Actions",
+   "tags": [
+    "collapse",
+    "minimise",
+    "minimize",
+    "shrink"
+   ]
+  },
+  {
+   "name": "drag",
+   "category": "Actions",
+   "tags": [
+    "drag",
+    "handle",
+    "reorder",
+    "move",
+    "grip"
+   ]
+  },
+  {
+   "name": "more",
+   "category": "Actions",
+   "tags": [
+    "more",
+    "menu",
+    "actions",
+    "overflow",
+    "options"
+   ]
+  },
+  {
+   "name": "more-vertical",
+   "category": "Actions",
+   "tags": [
+    "more",
+    "menu",
+    "actions",
+    "overflow",
+    "options"
+   ]
+  },
+  {
+   "name": "menu",
+   "category": "Actions",
+   "tags": [
+    "menu",
+    "navigation",
+    "hamburger",
+    "sidebar"
+   ]
+  },
+  {
+   "name": "settings",
+   "category": "Actions",
+   "tags": [
+    "settings",
+    "preferences",
+    "controls",
+    "sliders",
+    "options",
+    "tune"
+   ]
+  },
+  {
+   "name": "power",
+   "category": "Actions",
+   "tags": [
+    "power",
+    "on",
+    "off",
+    "shut",
+    "down"
+   ]
+  },
+  {
+   "name": "log-in",
+   "category": "Actions",
+   "tags": [
+    "sign",
+    "in",
+    "enter",
+    "login"
+   ]
+  },
+  {
+   "name": "log-out",
+   "category": "Actions",
+   "tags": [
+    "sign",
+    "out",
+    "exit",
+    "logout",
+    "lock",
+    "out"
+   ]
+  },
+  {
+   "name": "home",
+   "category": "Content",
+   "tags": [
+    "home",
+    "start",
+    "house",
+    "overview"
+   ]
+  },
+  {
+   "name": "file",
+   "category": "Content",
+   "tags": [
+    "file",
+    "document",
+    "page"
+   ]
+  },
+  {
+   "name": "file-text",
+   "category": "Content",
+   "tags": [
+    "document",
+    "text",
+    "notes",
+    "file"
+   ]
+  },
+  {
+   "name": "folder",
+   "category": "Content",
+   "tags": [
+    "folder",
+    "directory",
+    "shelf",
+    "group"
+   ]
+  },
+  {
+   "name": "folder-open",
+   "category": "Content",
+   "tags": [
+    "folder",
+    "open",
+    "directory"
+   ]
+  },
+  {
+   "name": "image",
+   "category": "Content",
+   "tags": [
+    "image",
+    "photo",
+    "picture",
+    "media"
+   ]
+  },
+  {
+   "name": "note",
+   "category": "Content",
+   "tags": [
+    "note",
+    "sticky",
+    "memo",
+    "scrap"
+   ]
+  },
+  {
+   "name": "book",
+   "category": "Content",
+   "tags": [
+    "book",
+    "docs",
+    "read",
+    "manual",
+    "guide"
+   ]
+  },
+  {
+   "name": "text",
+   "category": "Content",
+   "tags": [
+    "text",
+    "type",
+    "font",
+    "heading"
+   ]
+  },
+  {
+   "name": "list",
+   "category": "Content",
+   "tags": [
+    "list",
+    "rows",
+    "items"
+   ]
+  },
+  {
+   "name": "tasks",
+   "category": "Content",
+   "tags": [
+    "tasks",
+    "todo",
+    "checklist",
+    "done"
+   ]
+  },
+  {
+   "name": "grid",
+   "category": "Content",
+   "tags": [
+    "grid",
+    "apps",
+    "tiles",
+    "overview"
+   ]
+  },
+  {
+   "name": "columns",
+   "category": "Content",
+   "tags": [
+    "columns",
+    "board",
+    "kanban",
+    "layout"
+   ]
+  },
+  {
+   "name": "sidebar",
+   "category": "Content",
+   "tags": [
+    "sidebar",
+    "panel",
+    "layout",
+    "navigation"
+   ]
+  },
+  {
+   "name": "table",
+   "category": "Content",
+   "tags": [
+    "table",
+    "spreadsheet",
+    "data",
+    "grid"
+   ]
+  },
+  {
+   "name": "tag",
+   "category": "Content",
+   "tags": [
+    "tag",
+    "label",
+    "category",
+    "price"
+   ]
+  },
+  {
+   "name": "flag",
+   "category": "Content",
+   "tags": [
+    "flag",
+    "report",
+    "mark",
+    "milestone"
+   ]
+  },
+  {
+   "name": "hash",
+   "category": "Content",
+   "tags": [
+    "hash",
+    "number",
+    "channel",
+    "id"
+   ]
+  },
+  {
+   "name": "inbox",
+   "category": "Content",
+   "tags": [
+    "inbox",
+    "mail",
+    "received",
+    "tray"
+   ]
+  },
+  {
+   "name": "mail",
+   "category": "Content",
+   "tags": [
+    "mail",
+    "email",
+    "message",
+    "letter"
+   ]
+  },
+  {
+   "name": "message",
+   "category": "Content",
+   "tags": [
+    "message",
+    "chat",
+    "comment",
+    "conversation",
+    "talk"
+   ]
+  },
+  {
+   "name": "code",
+   "category": "Content",
+   "tags": [
+    "code",
+    "develop",
+    "script",
+    "source"
+   ]
+  },
+  {
+   "name": "terminal",
+   "category": "Content",
+   "tags": [
+    "terminal",
+    "console",
+    "shell",
+    "command"
+   ]
+  },
+  {
+   "name": "site",
+   "category": "Content",
+   "tags": [
+    "site",
+    "website",
+    "browser",
+    "page",
+    "web"
+   ]
+  },
+  {
+   "name": "calendar",
+   "category": "Time",
+   "tags": [
+    "calendar",
+    "date",
+    "schedule",
+    "agenda",
+    "day"
+   ]
+  },
+  {
+   "name": "clock",
+   "category": "Time",
+   "tags": [
+    "clock",
+    "time",
+    "hour",
+    "duration"
+   ]
+  },
+  {
+   "name": "hourglass",
+   "category": "Time",
+   "tags": [
+    "hourglass",
+    "wait",
+    "pending",
+    "timer",
+    "expiring"
+   ]
+  },
+  {
+   "name": "activity",
+   "category": "Time",
+   "tags": [
+    "activity",
+    "pulse",
+    "live",
+    "heartbeat"
+   ]
+  },
+  {
+   "name": "chart-bar",
+   "category": "Data",
+   "tags": [
+    "chart",
+    "bar",
+    "graph",
+    "stats",
+    "report"
+   ]
+  },
+  {
+   "name": "chart-line",
+   "category": "Data",
+   "tags": [
+    "chart",
+    "line",
+    "trend",
+    "graph",
+    "analytics"
+   ]
+  },
+  {
+   "name": "database",
+   "category": "Data",
+   "tags": [
+    "database",
+    "store",
+    "data",
+    "storage"
+   ]
+  },
+  {
+   "name": "server",
+   "category": "Data",
+   "tags": [
+    "server",
+    "host",
+    "machine"
+   ]
+  },
+  {
+   "name": "cpu",
+   "category": "Data",
+   "tags": [
+    "cpu",
+    "chip",
+    "compute",
+    "processor",
+    "model"
+   ]
+  },
+  {
+   "name": "network",
+   "category": "Data",
+   "tags": [
+    "network",
+    "graph",
+    "connections",
+    "nodes",
+    "links"
+   ]
+  },
+  {
+   "name": "branch",
+   "category": "Data",
+   "tags": [
+    "branch",
+    "fork",
+    "version",
+    "flow",
+    "workflow"
+   ]
+  },
+  {
+   "name": "zap",
+   "category": "Data",
+   "tags": [
+    "zap",
+    "bolt",
+    "fast",
+    "power",
+    "action",
+    "trigger"
+   ]
+  },
+  {
+   "name": "spark",
+   "category": "Data",
+   "tags": [
+    "spark",
+    "agent",
+    "ai",
+    "assistant",
+    "magic",
+    "generate"
+   ]
+  },
+  {
+   "name": "memory",
+   "category": "Data",
+   "tags": [
+    "memory",
+    "remember",
+    "notes",
+    "dots",
+    "grid"
+   ]
+  },
+  {
+   "name": "layers",
+   "category": "Data",
+   "tags": [
+    "layers",
+    "projects",
+    "stack"
+   ]
+  },
+  {
+   "name": "bot",
+   "category": "People",
+   "tags": [
+    "bot",
+    "agent",
+    "robot",
+    "assistant"
+   ]
+  },
+  {
+   "name": "user",
+   "category": "People",
+   "tags": [
+    "user",
+    "person",
+    "profile",
+    "account"
+   ]
+  },
+  {
+   "name": "users",
+   "category": "People",
+   "tags": [
+    "users",
+    "people",
+    "team",
+    "group"
+   ]
+  },
+  {
+   "name": "phone",
+   "category": "People",
+   "tags": [
+    "phone",
+    "mobile",
+    "device",
+    "call"
+   ]
+  },
+  {
+   "name": "location",
+   "category": "People",
+   "tags": [
+    "location",
+    "place",
+    "map",
+    "pin",
+    "address",
+    "target"
+   ]
+  },
+  {
+   "name": "mic",
+   "category": "People",
+   "tags": [
+    "microphone",
+    "voice",
+    "record",
+    "speak"
+   ]
+  },
+  {
+   "name": "lock",
+   "category": "Security",
+   "tags": [
+    "lock",
+    "locked",
+    "private",
+    "secure",
+    "vault"
+   ]
+  },
+  {
+   "name": "unlock",
+   "category": "Security",
+   "tags": [
+    "unlock",
+    "open",
+    "unlocked"
+   ]
+  },
+  {
+   "name": "key",
+   "category": "Security",
+   "tags": [
+    "key",
+    "secret",
+    "token",
+    "password",
+    "access"
+   ]
+  },
+  {
+   "name": "shield",
+   "category": "Security",
+   "tags": [
+    "shield",
+    "protect",
+    "safe",
+    "security"
+   ]
+  },
+  {
+   "name": "shield-check",
+   "category": "Security",
+   "tags": [
+    "shield",
+    "verified",
+    "trusted",
+    "checked"
+   ]
+  },
+  {
+   "name": "vault",
+   "category": "Security",
+   "tags": [
+    "vault",
+    "safe",
+    "secrets",
+    "store"
+   ]
+  },
+  {
+   "name": "eye",
+   "category": "Security",
+   "tags": [
+    "eye",
+    "view",
+    "show",
+    "visible",
+    "watch"
+   ]
+  },
+  {
+   "name": "eye-off",
+   "category": "Security",
+   "tags": [
+    "hide",
+    "hidden",
+    "private",
+    "invisible"
+   ]
+  },
+  {
+   "name": "bell",
+   "category": "Security",
+   "tags": [
+    "bell",
+    "notification",
+    "alert",
+    "reminder"
+   ]
+  },
+  {
+   "name": "info",
+   "category": "Status",
+   "tags": [
+    "info",
+    "information",
+    "about",
+    "note"
+   ]
+  },
+  {
+   "name": "warning",
+   "category": "Status",
+   "tags": [
+    "warning",
+    "caution",
+    "attention",
+    "late"
+   ]
+  },
+  {
+   "name": "error",
+   "category": "Status",
+   "tags": [
+    "error",
+    "failed",
+    "wrong",
+    "denied"
+   ]
+  },
+  {
+   "name": "success",
+   "category": "Status",
+   "tags": [
+    "success",
+    "done",
+    "ok",
+    "worked"
+   ]
+  },
+  {
+   "name": "help",
+   "category": "Status",
+   "tags": [
+    "help",
+    "question",
+    "support"
+   ]
+  },
+  {
+   "name": "dot",
+   "category": "Status",
+   "tags": [
+    "dot",
+    "state",
+    "on",
+    "filled",
+    "good",
+    "record",
+    "live"
+   ]
+  },
+  {
+   "name": "loader",
+   "category": "Status",
+   "tags": [
+    "loading",
+    "spinner",
+    "busy",
+    "wait",
+    "progress"
+   ]
+  },
+  {
+   "name": "play",
+   "category": "Media",
+   "tags": [
+    "play",
+    "start",
+    "run",
+    "begin"
+   ]
+  },
+  {
+   "name": "pause",
+   "category": "Media",
+   "tags": [
+    "pause",
+    "hold"
+   ]
+  },
+  {
+   "name": "stop",
+   "category": "Media",
+   "tags": [
+    "stop",
+    "end",
+    "halt"
+   ]
+  },
+  {
+   "name": "sun",
+   "category": "Appearance",
+   "tags": [
+    "sun",
+    "light",
+    "theme",
+    "day"
+   ]
+  },
+  {
+   "name": "contrast",
+   "category": "Appearance",
+   "tags": [
+    "theme",
+    "dark",
+    "light",
+    "contrast",
+    "mode",
+    "appearance"
+   ]
+  },
+  {
+   "name": "camera",
+   "category": "Media",
+   "tags": [
+    "camera",
+    "photo",
+    "capture"
+   ]
+  },
+  {
+   "name": "video",
+   "category": "Media",
+   "tags": [
+    "video",
+    "film",
+    "movie",
+    "clip"
+   ]
+  },
+  {
+   "name": "music",
+   "category": "Media",
+   "tags": [
+    "music",
+    "audio",
+    "sound",
+    "song"
+   ]
+  },
+  {
+   "name": "volume",
+   "category": "Media",
+   "tags": [
+    "volume",
+    "sound",
+    "speaker",
+    "audio"
+   ]
+  },
+  {
+   "name": "print",
+   "category": "Actions",
+   "tags": [
+    "print",
+    "paper",
+    "output"
+   ]
+  },
+  {
+   "name": "zoom-in",
+   "category": "Actions",
+   "tags": [
+    "zoom",
+    "in",
+    "enlarge",
+    "magnify"
+   ]
+  },
+  {
+   "name": "zoom-out",
+   "category": "Actions",
+   "tags": [
+    "zoom",
+    "out",
+    "shrink",
+    "magnify"
+   ]
+  },
+  {
+   "name": "cart",
+   "category": "Commerce",
+   "tags": [
+    "cart",
+    "basket",
+    "shop",
+    "buy",
+    "order"
+   ]
+  },
+  {
+   "name": "credit-card",
+   "category": "Commerce",
+   "tags": [
+    "card",
+    "payment",
+    "billing",
+    "pay"
+   ]
+  },
+  {
+   "name": "arrow-up-left",
+   "category": "Direction",
+   "tags": [
+    "up",
+    "left",
+    "northwest",
+    "back",
+    "corner"
+   ]
+  },
+  {
+   "name": "arrow-down-right",
+   "category": "Direction",
+   "tags": [
+    "down",
+    "right",
+    "southeast",
+    "corner"
+   ]
+  },
+  {
+   "name": "arrow-left-right",
+   "category": "Direction",
+   "tags": [
+    "swap",
+    "exchange",
+    "switch",
+    "transfer",
+    "compare"
+   ]
+  },
+  {
+   "name": "arrow-up-down",
+   "category": "Direction",
+   "tags": [
+    "swap",
+    "vertical",
+    "reorder",
+    "exchange"
+   ]
+  },
+  {
+   "name": "corner-down-right",
+   "category": "Direction",
+   "tags": [
+    "nested",
+    "child",
+    "under",
+    "indent",
+    "subtask"
+   ]
+  },
+  {
+   "name": "reply",
+   "category": "Direction",
+   "tags": [
+    "reply",
+    "answer",
+    "respond",
+    "back"
+   ]
+  },
+  {
+   "name": "forward",
+   "category": "Direction",
+   "tags": [
+    "forward",
+    "pass",
+    "on",
+    "hand",
+    "over"
+   ]
+  },
+  {
+   "name": "return",
+   "category": "Direction",
+   "tags": [
+    "return",
+    "enter",
+    "submit",
+    "newline"
+   ]
+  },
+  {
+   "name": "trending-up",
+   "category": "Direction",
+   "tags": [
+    "rising",
+    "growth",
+    "increase",
+    "up",
+    "trend"
+   ]
+  },
+  {
+   "name": "trending-down",
+   "category": "Direction",
+   "tags": [
+    "falling",
+    "decline",
+    "decrease",
+    "down",
+    "trend"
+   ]
+  },
+  {
+   "name": "move",
+   "category": "Direction",
+   "tags": [
+    "move",
+    "pan",
+    "drag",
+    "all",
+    "directions"
+   ]
+  },
+  {
+   "name": "caret-up",
+   "category": "Direction",
+   "tags": [
+    "caret",
+    "up",
+    "sort",
+    "ascending",
+    "small"
+   ]
+  },
+  {
+   "name": "caret-down",
+   "category": "Direction",
+   "tags": [
+    "caret",
+    "down",
+    "sort",
+    "descending",
+    "small",
+    "dropdown"
+   ]
+  },
+  {
+   "name": "caret-left",
+   "category": "Direction",
+   "tags": [
+    "caret",
+    "left",
+    "small"
+   ]
+  },
+  {
+   "name": "caret-right",
+   "category": "Direction",
+   "tags": [
+    "caret",
+    "right",
+    "small"
+   ]
+  },
+  {
+   "name": "shuffle",
+   "category": "Direction",
+   "tags": [
+    "shuffle",
+    "random",
+    "mix",
+    "cross"
+   ]
+  },
+  {
+   "name": "plus-square",
+   "category": "Actions",
+   "tags": [
+    "add",
+    "new",
+    "box",
+    "create"
+   ]
+  },
+  {
+   "name": "minus-square",
+   "category": "Actions",
+   "tags": [
+    "remove",
+    "box",
+    "less"
+   ]
+  },
+  {
+   "name": "square",
+   "category": "Actions",
+   "tags": [
+    "square",
+    "box",
+    "empty",
+    "unchecked",
+    "shape"
+   ]
+  },
+  {
+   "name": "scissors",
+   "category": "Actions",
+   "tags": [
+    "cut",
+    "scissors",
+    "trim",
+    "clip"
+   ]
+  },
+  {
+   "name": "compose",
+   "category": "Actions",
+   "tags": [
+    "compose",
+    "write",
+    "new",
+    "message",
+    "draft"
+   ]
+  },
+  {
+   "name": "text-cursor",
+   "category": "Actions",
+   "tags": [
+    "cursor",
+    "caret",
+    "input",
+    "text",
+    "field"
+   ]
+  },
+  {
+   "name": "wand",
+   "category": "Actions",
+   "tags": [
+    "wand",
+    "magic",
+    "auto",
+    "fix",
+    "improve"
+   ]
+  },
+  {
+   "name": "crop",
+   "category": "Actions",
+   "tags": [
+    "crop",
+    "trim",
+    "cut",
+    "image"
+   ]
+  },
+  {
+   "name": "flip",
+   "category": "Actions",
+   "tags": [
+    "flip",
+    "mirror",
+    "reverse",
+    "horizontal"
+   ]
+  },
+  {
+   "name": "select",
+   "category": "Actions",
+   "tags": [
+    "select",
+    "marquee",
+    "area",
+    "choose"
+   ]
+  },
+  {
+   "name": "pointer",
+   "category": "Actions",
+   "tags": [
+    "pointer",
+    "cursor",
+    "mouse",
+    "click"
+   ]
+  },
+  {
+   "name": "unlink",
+   "category": "Actions",
+   "tags": [
+    "unlink",
+    "broken",
+    "disconnect",
+    "detach"
+   ]
+  },
+  {
+   "name": "ban",
+   "category": "Actions",
+   "tags": [
+    "ban",
+    "block",
+    "forbidden",
+    "denied",
+    "not",
+    "allowed"
+   ]
+  },
+  {
+   "name": "clipboard-check",
+   "category": "Actions",
+   "tags": [
+    "clipboard",
+    "done",
+    "copied",
+    "approved",
+    "checklist"
+   ]
+  },
+  {
+   "name": "sort-asc",
+   "category": "Actions",
+   "tags": [
+    "sort",
+    "ascending",
+    "small",
+    "to",
+    "large",
+    "order"
+   ]
+  },
+  {
+   "name": "sort-desc",
+   "category": "Actions",
+   "tags": [
+    "sort",
+    "descending",
+    "large",
+    "to",
+    "small",
+    "order"
+   ]
+  },
+  {
+   "name": "asterisk",
+   "category": "Actions",
+   "tags": [
+    "asterisk",
+    "required",
+    "star",
+    "snowflake",
+    "wildcard"
+   ]
+  },
+  {
+   "name": "command",
+   "category": "Actions",
+   "tags": [
+    "command",
+    "key",
+    "shortcut",
+    "cmd"
+   ]
+  },
+  {
+   "name": "equal",
+   "category": "Actions",
+   "tags": [
+    "equal",
+    "same",
+    "match"
+   ]
+  },
+  {
+   "name": "percent",
+   "category": "Actions",
+   "tags": [
+    "percent",
+    "discount",
+    "rate",
+    "share"
+   ]
+  },
+  {
+   "name": "bold",
+   "category": "Text",
+   "tags": [
+    "bold",
+    "strong",
+    "heavy",
+    "format"
+   ]
+  },
+  {
+   "name": "italic",
+   "category": "Text",
+   "tags": [
+    "italic",
+    "emphasis",
+    "slant",
+    "format"
+   ]
+  },
+  {
+   "name": "underline",
+   "category": "Text",
+   "tags": [
+    "underline",
+    "format"
+   ]
+  },
+  {
+   "name": "strikethrough",
+   "category": "Text",
+   "tags": [
+    "strikethrough",
+    "cross",
+    "out",
+    "format"
+   ]
+  },
+  {
+   "name": "heading",
+   "category": "Text",
+   "tags": [
+    "heading",
+    "title",
+    "h1",
+    "format"
+   ]
+  },
+  {
+   "name": "quote",
+   "category": "Text",
+   "tags": [
+    "quote",
+    "citation",
+    "blockquote"
+   ]
+  },
+  {
+   "name": "list-ordered",
+   "category": "Text",
+   "tags": [
+    "numbered",
+    "list",
+    "ordered",
+    "steps"
+   ]
+  },
+  {
+   "name": "align-left",
+   "category": "Text",
+   "tags": [
+    "align",
+    "left",
+    "text",
+    "paragraph"
+   ]
+  },
+  {
+   "name": "align-center",
+   "category": "Text",
+   "tags": [
+    "align",
+    "centre",
+    "center",
+    "text"
+   ]
+  },
+  {
+   "name": "align-right",
+   "category": "Text",
+   "tags": [
+    "align",
+    "right",
+    "text"
+   ]
+  },
+  {
+   "name": "indent",
+   "category": "Text",
+   "tags": [
+    "indent",
+    "increase",
+    "nest"
+   ]
+  },
+  {
+   "name": "outdent",
+   "category": "Text",
+   "tags": [
+    "outdent",
+    "decrease",
+    "unnest"
+   ]
+  },
+  {
+   "name": "paragraph",
+   "category": "Text",
+   "tags": [
+    "paragraph",
+    "pilcrow",
+    "text",
+    "block"
+   ]
+  },
+  {
+   "name": "languages",
+   "category": "Text",
+   "tags": [
+    "language",
+    "translate",
+    "locale"
+   ]
+  },
+  {
+   "name": "eraser",
+   "category": "Text",
+   "tags": [
+    "eraser",
+    "clear",
+    "wipe",
+    "rubber"
+   ]
+  },
+  {
+   "name": "ruler",
+   "category": "Text",
+   "tags": [
+    "ruler",
+    "measure",
+    "length",
+    "size"
+   ]
+  },
+  {
+   "name": "file-plus",
+   "category": "Content",
+   "tags": [
+    "new",
+    "file",
+    "add",
+    "document",
+    "create"
+   ]
+  },
+  {
+   "name": "file-check",
+   "category": "Content",
+   "tags": [
+    "file",
+    "done",
+    "verified",
+    "document",
+    "approved"
+   ]
+  },
+  {
+   "name": "file-code",
+   "category": "Content",
+   "tags": [
+    "source",
+    "file",
+    "code",
+    "script"
+   ]
+  },
+  {
+   "name": "file-x",
+   "category": "Content",
+   "tags": [
+    "file",
+    "remove",
+    "missing",
+    "broken"
+   ]
+  },
+  {
+   "name": "folder-plus",
+   "category": "Content",
+   "tags": [
+    "new",
+    "folder",
+    "add",
+    "group",
+    "create"
+   ]
+  },
+  {
+   "name": "newspaper",
+   "category": "Content",
+   "tags": [
+    "news",
+    "article",
+    "press",
+    "feed"
+   ]
+  },
+  {
+   "name": "receipt",
+   "category": "Content",
+   "tags": [
+    "receipt",
+    "bill",
+    "invoice",
+    "order"
+   ]
+  },
+  {
+   "name": "notebook",
+   "category": "Content",
+   "tags": [
+    "notebook",
+    "journal",
+    "diary",
+    "notes",
+    "pad"
+   ]
+  },
+  {
+   "name": "package",
+   "category": "Content",
+   "tags": [
+    "package",
+    "box",
+    "parcel",
+    "delivery",
+    "bundle"
+   ]
+  },
+  {
+   "name": "mail-open",
+   "category": "Content",
+   "tags": [
+    "mail",
+    "open",
+    "read",
+    "opened",
+    "letter"
+   ]
+  },
+  {
+   "name": "message-plus",
+   "category": "Content",
+   "tags": [
+    "new",
+    "message",
+    "chat",
+    "add",
+    "start"
+   ]
+  },
+  {
+   "name": "message-dots",
+   "category": "Content",
+   "tags": [
+    "typing",
+    "message",
+    "chat",
+    "thinking",
+    "busy"
+   ]
+  },
+  {
+   "name": "messages",
+   "category": "Content",
+   "tags": [
+    "messages",
+    "chats",
+    "conversations",
+    "thread",
+    "replies"
+   ]
+  },
+  {
+   "name": "braces",
+   "category": "Content",
+   "tags": [
+    "braces",
+    "json",
+    "object",
+    "code",
+    "curly"
+   ]
+  },
+  {
+   "name": "brackets",
+   "category": "Content",
+   "tags": [
+    "brackets",
+    "array",
+    "list",
+    "square"
+   ]
+  },
+  {
+   "name": "id-card",
+   "category": "Content",
+   "tags": [
+    "id",
+    "card",
+    "badge",
+    "identity",
+    "profile"
+   ]
+  },
+  {
+   "name": "tree",
+   "category": "Content",
+   "tags": [
+    "tree",
+    "hierarchy",
+    "structure",
+    "outline",
+    "parent",
+    "child"
+   ]
+  },
+  {
+   "name": "workflow",
+   "category": "Content",
+   "tags": [
+    "workflow",
+    "flow",
+    "steps",
+    "pipeline",
+    "process"
+   ]
+  },
+  {
+   "name": "kanban",
+   "category": "Content",
+   "tags": [
+    "kanban",
+    "board",
+    "columns",
+    "cards",
+    "status"
+   ]
+  },
+  {
+   "name": "gantt",
+   "category": "Content",
+   "tags": [
+    "gantt",
+    "timeline",
+    "plan",
+    "schedule",
+    "bars"
+   ]
+  },
+  {
+   "name": "dashboard",
+   "category": "Content",
+   "tags": [
+    "dashboard",
+    "overview",
+    "panels",
+    "widgets",
+    "layout"
+   ]
+  },
+  {
+   "name": "rows",
+   "category": "Content",
+   "tags": [
+    "rows",
+    "stacked",
+    "layout",
+    "list"
+   ]
+  },
+  {
+   "name": "panel-top",
+   "category": "Content",
+   "tags": [
+    "panel",
+    "top",
+    "header",
+    "layout"
+   ]
+  },
+  {
+   "name": "panel-bottom",
+   "category": "Content",
+   "tags": [
+    "panel",
+    "bottom",
+    "footer",
+    "layout"
+   ]
+  },
+  {
+   "name": "panel-right",
+   "category": "Content",
+   "tags": [
+    "panel",
+    "right",
+    "side",
+    "details",
+    "layout"
+   ]
+  },
+  {
+   "name": "columns-2",
+   "category": "Content",
+   "tags": [
+    "two",
+    "columns",
+    "split",
+    "layout"
+   ]
+  },
+  {
+   "name": "pip",
+   "category": "Content",
+   "tags": [
+    "picture",
+    "in",
+    "picture",
+    "window",
+    "overlay",
+    "floating"
+   ]
+  },
+  {
+   "name": "calendar-plus",
+   "category": "Time",
+   "tags": [
+    "new",
+    "event",
+    "add",
+    "calendar",
+    "create"
+   ]
+  },
+  {
+   "name": "calendar-check",
+   "category": "Time",
+   "tags": [
+    "calendar",
+    "done",
+    "booked",
+    "confirmed"
+   ]
+  },
+  {
+   "name": "calendar-range",
+   "category": "Time",
+   "tags": [
+    "calendar",
+    "range",
+    "span",
+    "period",
+    "multi",
+    "day"
+   ]
+  },
+  {
+   "name": "timer",
+   "category": "Time",
+   "tags": [
+    "timer",
+    "stopwatch",
+    "countdown",
+    "duration"
+   ]
+  },
+  {
+   "name": "alarm",
+   "category": "Time",
+   "tags": [
+    "alarm",
+    "clock",
+    "wake",
+    "reminder"
+   ]
+  },
+  {
+   "name": "chart-area",
+   "category": "Data",
+   "tags": [
+    "area",
+    "chart",
+    "trend",
+    "volume"
+   ]
+  },
+  {
+   "name": "chart-scatter",
+   "category": "Data",
+   "tags": [
+    "scatter",
+    "plot",
+    "points",
+    "chart"
+   ]
+  },
+  {
+   "name": "chart-horizontal",
+   "category": "Data",
+   "tags": [
+    "horizontal",
+    "bar",
+    "chart",
+    "ranking"
+   ]
+  },
+  {
+   "name": "sigma",
+   "category": "Data",
+   "tags": [
+    "sum",
+    "total",
+    "sigma",
+    "add",
+    "up"
+   ]
+  },
+  {
+   "name": "calculator",
+   "category": "Data",
+   "tags": [
+    "calculator",
+    "maths",
+    "sum",
+    "compute"
+   ]
+  },
+  {
+   "name": "gauge",
+   "category": "Data",
+   "tags": [
+    "gauge",
+    "meter",
+    "usage",
+    "limit",
+    "speed",
+    "dial"
+   ]
+  },
+  {
+   "name": "hard-drive",
+   "category": "Data",
+   "tags": [
+    "disk",
+    "drive",
+    "storage",
+    "space"
+   ]
+  },
+  {
+   "name": "git-commit",
+   "category": "Data",
+   "tags": [
+    "commit",
+    "version",
+    "save",
+    "point",
+    "history"
+   ]
+  },
+  {
+   "name": "pull-request",
+   "category": "Data",
+   "tags": [
+    "pull",
+    "request",
+    "merge",
+    "review",
+    "change"
+   ]
+  },
+  {
+   "name": "bug",
+   "category": "Data",
+   "tags": [
+    "bug",
+    "error",
+    "issue",
+    "defect",
+    "debug"
+   ]
+  },
+  {
+   "name": "plug",
+   "category": "Data",
+   "tags": [
+    "plug",
+    "connect",
+    "integration",
+    "power"
+   ]
+  },
+  {
+   "name": "usb",
+   "category": "Data",
+   "tags": [
+    "usb",
+    "stick",
+    "drive",
+    "flash"
+   ]
+  },
+  {
+   "name": "signal",
+   "category": "Data",
+   "tags": [
+    "signal",
+    "strength",
+    "bars",
+    "reception"
+   ]
+  },
+  {
+   "name": "battery",
+   "category": "Data",
+   "tags": [
+    "battery",
+    "charge",
+    "power",
+    "level"
+   ]
+  },
+  {
+   "name": "wifi",
+   "category": "Data",
+   "tags": [
+    "wifi",
+    "wireless",
+    "connection",
+    "online"
+   ]
+  },
+  {
+   "name": "qr-code",
+   "category": "Data",
+   "tags": [
+    "qr",
+    "code",
+    "scan",
+    "link"
+   ]
+  },
+  {
+   "name": "barcode",
+   "category": "Data",
+   "tags": [
+    "barcode",
+    "scan",
+    "product",
+    "code"
+   ]
+  },
+  {
+   "name": "scan",
+   "category": "Data",
+   "tags": [
+    "scan",
+    "capture",
+    "frame",
+    "focus",
+    "face"
+   ]
+  },
+  {
+   "name": "monitor",
+   "category": "Devices",
+   "tags": [
+    "monitor",
+    "screen",
+    "display",
+    "desktop",
+    "computer"
+   ]
+  },
+  {
+   "name": "laptop",
+   "category": "Devices",
+   "tags": [
+    "laptop",
+    "notebook",
+    "computer"
+   ]
+  },
+  {
+   "name": "keyboard",
+   "category": "Devices",
+   "tags": [
+    "keyboard",
+    "type",
+    "keys",
+    "input"
+   ]
+  },
+  {
+   "name": "tv",
+   "category": "Devices",
+   "tags": [
+    "tv",
+    "television",
+    "screen",
+    "watch"
+   ]
+  },
+  {
+   "name": "globe",
+   "category": "Travel",
+   "tags": [
+    "globe",
+    "world",
+    "web",
+    "international",
+    "language"
+   ]
+  },
+  {
+   "name": "compass",
+   "category": "Travel",
+   "tags": [
+    "compass",
+    "direction",
+    "explore",
+    "navigate"
+   ]
+  },
+  {
+   "name": "map",
+   "category": "Travel",
+   "tags": [
+    "map",
+    "route",
+    "plan",
+    "area"
+   ]
+  },
+  {
+   "name": "navigation",
+   "category": "Travel",
+   "tags": [
+    "navigation",
+    "direction",
+    "go",
+    "heading"
+   ]
+  },
+  {
+   "name": "car",
+   "category": "Travel",
+   "tags": [
+    "car",
+    "drive",
+    "vehicle",
+    "auto"
+   ]
+  },
+  {
+   "name": "plane",
+   "category": "Travel",
+   "tags": [
+    "plane",
+    "flight",
+    "fly",
+    "airport",
+    "trip"
+   ]
+  },
+  {
+   "name": "train",
+   "category": "Travel",
+   "tags": [
+    "train",
+    "rail",
+    "transit",
+    "station"
+   ]
+  },
+  {
+   "name": "bus",
+   "category": "Travel",
+   "tags": [
+    "bus",
+    "transit",
+    "public",
+    "transport"
+   ]
+  },
+  {
+   "name": "rocket",
+   "category": "Travel",
+   "tags": [
+    "rocket",
+    "launch",
+    "start",
+    "ship",
+    "deploy"
+   ]
+  },
+  {
+   "name": "mountain",
+   "category": "Travel",
+   "tags": [
+    "mountain",
+    "hike",
+    "outdoor",
+    "peak"
+   ]
+  },
+  {
+   "name": "building",
+   "category": "Travel",
+   "tags": [
+    "building",
+    "office",
+    "company",
+    "work",
+    "city"
+   ]
+  },
+  {
+   "name": "store",
+   "category": "Travel",
+   "tags": [
+    "store",
+    "shop",
+    "market",
+    "business"
+   ]
+  },
+  {
+   "name": "graduation",
+   "category": "Travel",
+   "tags": [
+    "graduation",
+    "cap",
+    "school",
+    "university",
+    "study",
+    "uni"
+   ]
+  },
+  {
+   "name": "bank",
+   "category": "Travel",
+   "tags": [
+    "bank",
+    "finance",
+    "institution",
+    "money"
+   ]
+  },
+  {
+   "name": "gift",
+   "category": "Life",
+   "tags": [
+    "gift",
+    "present",
+    "birthday",
+    "surprise"
+   ]
+  },
+  {
+   "name": "briefcase",
+   "category": "Life",
+   "tags": [
+    "briefcase",
+    "work",
+    "job",
+    "business"
+   ]
+  },
+  {
+   "name": "trophy",
+   "category": "Life",
+   "tags": [
+    "trophy",
+    "win",
+    "award",
+    "achievement"
+   ]
+  },
+  {
+   "name": "lightbulb",
+   "category": "Life",
+   "tags": [
+    "idea",
+    "lightbulb",
+    "tip",
+    "insight",
+    "suggestion"
+   ]
+  },
+  {
+   "name": "coffee",
+   "category": "Life",
+   "tags": [
+    "coffee",
+    "break",
+    "cup",
+    "drink"
+   ]
+  },
+  {
+   "name": "utensils",
+   "category": "Life",
+   "tags": [
+    "food",
+    "meal",
+    "eat",
+    "dinner",
+    "restaurant"
+   ]
+  },
+  {
+   "name": "dumbbell",
+   "category": "Life",
+   "tags": [
+    "gym",
+    "workout",
+    "exercise",
+    "fitness",
+    "training"
+   ]
+  },
+  {
+   "name": "bed",
+   "category": "Life",
+   "tags": [
+    "bed",
+    "sleep",
+    "rest",
+    "night",
+    "home"
+   ]
+  },
+  {
+   "name": "shirt",
+   "category": "Life",
+   "tags": [
+    "shirt",
+    "clothes",
+    "laundry",
+    "wardrobe"
+   ]
+  },
+  {
+   "name": "bag",
+   "category": "Life",
+   "tags": [
+    "bag",
+    "shopping",
+    "groceries",
+    "buy"
+   ]
+  },
+  {
+   "name": "ticket",
+   "category": "Life",
+   "tags": [
+    "ticket",
+    "event",
+    "entry",
+    "pass"
+   ]
+  },
+  {
+   "name": "umbrella",
+   "category": "Life",
+   "tags": [
+    "umbrella",
+    "rain",
+    "weather",
+    "cover"
+   ]
+  },
+  {
+   "name": "wallet",
+   "category": "Life",
+   "tags": [
+    "wallet",
+    "money",
+    "cards",
+    "pay"
+   ]
+  },
+  {
+   "name": "coins",
+   "category": "Life",
+   "tags": [
+    "coins",
+    "money",
+    "cash",
+    "change"
+   ]
+  },
+  {
+   "name": "euro",
+   "category": "Life",
+   "tags": [
+    "euro",
+    "money",
+    "price",
+    "currency",
+    "cost"
+   ]
+  },
+  {
+   "name": "dollar",
+   "category": "Life",
+   "tags": [
+    "dollar",
+    "money",
+    "price",
+    "currency",
+    "cost"
+   ]
+  },
+  {
+   "name": "target",
+   "category": "Life",
+   "tags": [
+    "target",
+    "goal",
+    "aim",
+    "focus",
+    "objective"
+   ]
+  },
+  {
+   "name": "headphones",
+   "category": "Life",
+   "tags": [
+    "headphones",
+    "listen",
+    "audio",
+    "music",
+    "dj"
+   ]
+  },
+  {
+   "name": "gamepad",
+   "category": "Life",
+   "tags": [
+    "gamepad",
+    "game",
+    "play",
+    "controller",
+    "roblox"
+   ]
+  },
+  {
+   "name": "dice",
+   "category": "Life",
+   "tags": [
+    "dice",
+    "random",
+    "chance",
+    "game",
+    "roll"
+   ]
+  },
+  {
+   "name": "disc",
+   "category": "Life",
+   "tags": [
+    "disc",
+    "record",
+    "vinyl",
+    "cd",
+    "album",
+    "dj"
+   ]
+  },
+  {
+   "name": "film",
+   "category": "Life",
+   "tags": [
+    "film",
+    "movie",
+    "reel",
+    "cinema"
+   ]
+  },
+  {
+   "name": "sparkles",
+   "category": "Life",
+   "tags": [
+    "sparkles",
+    "magic",
+    "new",
+    "shine",
+    "ai"
+   ]
+  },
+  {
+   "name": "megaphone",
+   "category": "Life",
+   "tags": [
+    "megaphone",
+    "announce",
+    "promote",
+    "shout",
+    "campaign"
+   ]
+  },
+  {
+   "name": "moon",
+   "category": "Nature",
+   "tags": [
+    "moon",
+    "night",
+    "dark",
+    "theme",
+    "sleep"
+   ]
+  },
+  {
+   "name": "cloud",
+   "category": "Nature",
+   "tags": [
+    "cloud",
+    "weather",
+    "online",
+    "hosting"
+   ]
+  },
+  {
+   "name": "cloud-upload",
+   "category": "Nature",
+   "tags": [
+    "cloud",
+    "upload",
+    "sync",
+    "backup"
+   ]
+  },
+  {
+   "name": "cloud-download",
+   "category": "Nature",
+   "tags": [
+    "cloud",
+    "download",
+    "fetch",
+    "restore"
+   ]
+  },
+  {
+   "name": "drop",
+   "category": "Nature",
+   "tags": [
+    "drop",
+    "water",
+    "liquid",
+    "rain"
+   ]
+  },
+  {
+   "name": "flame",
+   "category": "Nature",
+   "tags": [
+    "flame",
+    "fire",
+    "hot",
+    "streak",
+    "trending"
+   ]
+  },
+  {
+   "name": "leaf",
+   "category": "Nature",
+   "tags": [
+    "leaf",
+    "plant",
+    "nature",
+    "green",
+    "eco"
+   ]
+  },
+  {
+   "name": "heart",
+   "category": "Reactions",
+   "tags": [
+    "heart",
+    "love",
+    "like",
+    "favourite",
+    "reaction"
+   ]
+  },
+  {
+   "name": "thumbs-up",
+   "category": "Reactions",
+   "tags": [
+    "thumbs",
+    "up",
+    "like",
+    "yes",
+    "good",
+    "approve",
+    "reaction"
+   ]
+  },
+  {
+   "name": "thumbs-down",
+   "category": "Reactions",
+   "tags": [
+    "thumbs",
+    "down",
+    "dislike",
+    "no",
+    "bad",
+    "reject",
+    "reaction"
+   ]
+  },
+  {
+   "name": "smile",
+   "category": "Reactions",
+   "tags": [
+    "smile",
+    "happy",
+    "face",
+    "pleased",
+    "reaction"
+   ]
+  },
+  {
+   "name": "laugh",
+   "category": "Reactions",
+   "tags": [
+    "laugh",
+    "funny",
+    "lol",
+    "joke",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "meh",
+   "category": "Reactions",
+   "tags": [
+    "meh",
+    "neutral",
+    "so",
+    "so",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "frown",
+   "category": "Reactions",
+   "tags": [
+    "sad",
+    "frown",
+    "unhappy",
+    "sorry",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "surprised",
+   "category": "Reactions",
+   "tags": [
+    "surprised",
+    "wow",
+    "shock",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "eyes",
+   "category": "Reactions",
+   "tags": [
+    "eyes",
+    "seen",
+    "looking",
+    "watching",
+    "noticed",
+    "reaction"
+   ]
+  },
+  {
+   "name": "party",
+   "category": "Reactions",
+   "tags": [
+    "party",
+    "celebrate",
+    "congrats",
+    "done",
+    "confetti",
+    "reaction"
+   ]
+  },
+  {
+   "name": "user-plus",
+   "category": "People",
+   "tags": [
+    "add",
+    "user",
+    "invite",
+    "person",
+    "new"
+   ]
+  },
+  {
+   "name": "user-check",
+   "category": "People",
+   "tags": [
+    "user",
+    "verified",
+    "approved",
+    "person",
+    "ok"
+   ]
+  },
+  {
+   "name": "user-minus",
+   "category": "People",
+   "tags": [
+    "remove",
+    "user",
+    "person",
+    "leave"
+   ]
+  },
+  {
+   "name": "mic-off",
+   "category": "People",
+   "tags": [
+    "microphone",
+    "off",
+    "muted",
+    "silent"
+   ]
+  },
+  {
+   "name": "mute",
+   "category": "People",
+   "tags": [
+    "mute",
+    "silent",
+    "sound",
+    "off",
+    "volume",
+    "off"
+   ]
+  },
+  {
+   "name": "bell-dot",
+   "category": "Security",
+   "tags": [
+    "notification",
+    "unread",
+    "alert",
+    "new",
+    "bell"
+   ]
+  },
+  {
+   "name": "bell-off",
+   "category": "Security",
+   "tags": [
+    "bell",
+    "off",
+    "muted",
+    "notifications",
+    "silenced"
+   ]
+  },
+  {
+   "name": "shield-alert",
+   "category": "Security",
+   "tags": [
+    "shield",
+    "warning",
+    "risk",
+    "threat",
+    "alert"
+   ]
+  },
+  {
+   "name": "chart-pie",
+   "category": "Data",
+   "tags": [
+    "pie",
+    "chart",
+    "share",
+    "split",
+    "proportion"
+   ]
+  },
+  {
+   "name": "circle",
+   "category": "Status",
+   "tags": [
+    "circle",
+    "ring",
+    "empty",
+    "round"
+   ]
+  },
+  {
+   "name": "at",
+   "category": "Content",
+   "tags": [
+    "at",
+    "mention",
+    "email",
+    "handle",
+    "address"
+   ]
+  },
+  {
+   "name": "skull",
+   "category": "Reactions",
+   "tags": [
+    "skull",
+    "dead",
+    "dying",
+    "deceased",
+    "funny",
+    "too",
+    "much",
+    "reaction"
+   ]
+  },
+  {
+   "name": "sob",
+   "category": "Reactions",
+   "tags": [
+    "sob",
+    "crying",
+    "loud",
+    "tears",
+    "sad",
+    "bawling",
+    "reaction"
+   ]
+  },
+  {
+   "name": "cry",
+   "category": "Reactions",
+   "tags": [
+    "cry",
+    "tear",
+    "sad",
+    "upset",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "wink",
+   "category": "Reactions",
+   "tags": [
+    "wink",
+    "flirt",
+    "joke",
+    "playful",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "cool",
+   "category": "Reactions",
+   "tags": [
+    "cool",
+    "sunglasses",
+    "smooth",
+    "confident",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "angry",
+   "category": "Reactions",
+   "tags": [
+    "angry",
+    "mad",
+    "furious",
+    "annoyed",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "sleepy",
+   "category": "Reactions",
+   "tags": [
+    "sleepy",
+    "tired",
+    "zzz",
+    "sleep",
+    "bored",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "hmm",
+   "category": "Reactions",
+   "tags": [
+    "hmm",
+    "thinking",
+    "doubt",
+    "unsure",
+    "question",
+    "skeptical",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "heart-eyes",
+   "category": "Reactions",
+   "tags": [
+    "heart",
+    "eyes",
+    "love",
+    "adore",
+    "crush",
+    "in",
+    "love",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "scream",
+   "category": "Reactions",
+   "tags": [
+    "scream",
+    "shock",
+    "scared",
+    "horror",
+    "omg",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "dizzy",
+   "category": "Reactions",
+   "tags": [
+    "dizzy",
+    "knocked",
+    "out",
+    "dead",
+    "x",
+    "eyes",
+    "overwhelmed",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "sweat",
+   "category": "Reactions",
+   "tags": [
+    "sweat",
+    "nervous",
+    "awkward",
+    "worried",
+    "phew",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "tongue",
+   "category": "Reactions",
+   "tags": [
+    "tongue",
+    "silly",
+    "playful",
+    "cheeky",
+    "face",
+    "reaction"
+   ]
+  },
+  {
+   "name": "mind-blown",
+   "category": "Reactions",
+   "tags": [
+    "mind",
+    "blown",
+    "wow",
+    "amazed",
+    "explode",
+    "shocked",
+    "reaction"
+   ]
+  },
+  {
+   "name": "ghost",
+   "category": "Reactions",
+   "tags": [
+    "ghost",
+    "boo",
+    "spooky",
+    "halloween",
+    "playful",
+    "reaction"
+   ]
+  },
+  {
+   "name": "alien",
+   "category": "Reactions",
+   "tags": [
+    "alien",
+    "weird",
+    "strange",
+    "ufo",
+    "space",
+    "reaction"
+   ]
+  },
+  {
+   "name": "hundred",
+   "category": "Reactions",
+   "tags": [
+    "hundred",
+    "100",
+    "perfect",
+    "score",
+    "keep",
+    "it",
+    "up",
+    "reaction"
+   ]
+  },
+  {
+   "name": "hand",
+   "category": "Reactions",
+   "tags": [
+    "hand",
+    "wave",
+    "hello",
+    "high",
+    "five",
+    "stop",
+    "palm",
+    "reaction"
+   ]
+  },
+  {
+   "name": "heart-broken",
+   "category": "Reactions",
+   "tags": [
+    "heartbreak",
+    "broken",
+    "heart",
+    "sad",
+    "loss",
+    "reaction"
+   ]
+  },
+  {
+   "name": "cake",
+   "category": "Reactions",
+   "tags": [
+    "cake",
+    "birthday",
+    "celebrate",
+    "dessert",
+    "reaction"
+   ]
+  },
+  {
+   "name": "balloon",
+   "category": "Reactions",
+   "tags": [
+    "balloon",
+    "party",
+    "birthday",
+    "celebrate",
+    "reaction"
+   ]
+  },
+  {
+   "name": "bomb",
+   "category": "Reactions",
+   "tags": [
+    "bomb",
+    "explosive",
+    "blow",
+    "up",
+    "boom",
+    "reaction"
+   ]
+  },
+  {
+   "name": "crown",
+   "category": "Life",
+   "tags": [
+    "crown",
+    "king",
+    "queen",
+    "best",
+    "winner",
+    "top"
+   ]
+  },
+  {
+   "name": "gem",
+   "category": "Life",
+   "tags": [
+    "gem",
+    "diamond",
+    "jewel",
+    "valuable",
+    "premium"
+   ]
+  }
+ ]
+}

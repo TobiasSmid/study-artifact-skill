@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPIC Study</title>
+<meta name="claude:search" content="REPLACE: 2-4 sentences: an interactive study page for LECTURE/TOPIC in COURSE, built in the Selective V2 design system; what the learner does (checks, simulators, hints, flashcards, quiz); paper-toned frames with titles in their borders, emerald dots, section sidebar, light and dark; also known as a study guide or revision page.">
+<script>{const r=document.documentElement;const set=()=>{if(!r.dataset.themeFixed){r.setAttribute("data-theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}};if(r.getAttribute("data-theme"))r.dataset.themeFixed="1";else{set();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",set)}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<link rel="stylesheet" href="ds/layout.css">
+<style>
+/* Selective V2 study page. Everything uses the system's tokens and classes (ds/ is written by scripts/prepare_site.py).
+   This block only adds the study parts the system has no component for: sections, answer rows, flashcard face, slides strip.
+   Topic widgets (tapes, state diagrams, encoders...) add their CSS below, from tokens only. See references/example-turing-machines.html. */
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body.sel{overflow-x:clip}
+.sel-page{max-width:calc(var(--shell-max) + 96px)}
+.sel-page-head h1{margin:0}
+.side-top{display:flex;flex-direction:column;gap:2px;margin:0 0 28px 12px}
+.side-top b{font:var(--text-label)}
+.side-top span{font:var(--text-body-small);color:var(--ink-muted)}
+.sel-side .sel-nav{gap:12px}
+.sel-side .sel-nav .nl{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sel-side .sel-nav .sel-data{flex:none;font:var(--text-data);color:var(--ink-muted)}
+.side-prog{display:flex;flex-direction:column;gap:8px;padding:12px}
+.side-prog .row{display:flex;align-items:center;gap:10px}
+.side-prog .sel-small{font:var(--text-body-small);color:var(--ink-muted)}
+.sec{display:flex;flex-direction:column;gap:var(--frame-gap);scroll-margin-top:24px}
+.sec+.sec{padding-top:56px;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.sec-head h2{margin:0;font:var(--text-title);letter-spacing:-.02em;flex:0 1 auto}
+.sec-head .sel-action{margin-left:auto}
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 12px}
+.prose ul,.prose ol{margin:0 0 12px;padding-left:22px}
+.prose li{margin:4px 0}
+.prose h3{margin:20px 0 8px;font:var(--text-heading);letter-spacing:-.01em}
+.m{font-family:var(--font-mono);font-size:.92em;letter-spacing:-.02em;white-space:nowrap}
+.mw{font-family:var(--font-mono);font-size:.92em;letter-spacing:-.02em;overflow-wrap:anywhere}
+.formula{font:var(--text-code);overflow-wrap:anywhere;margin:0 0 12px}
+.muted{color:var(--ink-muted)}
+.small{font:var(--text-body-small)}
+.q{margin:0;font-weight:700}
+.sel-grid{margin-top:-12px}
+.sel-grid>.prose{padding-top:12px}
+.sel-frame-body>p{margin:0}
+.sel-frame-body .sel-field{margin-top:8px}
+.scroll{overflow-x:auto}
+.wrap-table td,.wrap-table th{white-space:normal;vertical-align:top}
+/* answer options: rows, no boxes; hover is a wash, picked is a fill */
+.opts{display:flex;flex-direction:column;margin:0}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:48px;padding:12px 8px;margin:0;text-align:left;font:var(--text-body);color:var(--ink);background:transparent;border:0;border-top:1px solid var(--line);cursor:pointer;transition:background-color 160ms cubic-bezier(.22,1,.36,1)}
+.opt:last-child{border-bottom:1px solid var(--line)}
+.opt:hover:not([disabled]){background:var(--hover)}
+.opt:focus-visible{outline:none;background:var(--hover);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt[disabled]{cursor:default}
+.opt.picked{background:var(--paper-sunken)}
+.opt .k{flex:none;width:20px;font:var(--text-data);line-height:24px;color:var(--ink-muted)}
+.opt .ot{flex:1 1 auto;min-width:0}
+.opt .res{flex:none;margin-left:auto}
+.opt .res .sel-data{white-space:nowrap}
+.qnote{display:flex;flex-direction:column;gap:6px}
+.qnote p{margin:0}
+.reveal{display:flex;flex-direction:column;gap:10px}
+.reveal p{margin:0}
+.reveal ul{margin:0;padding-left:22px}
+.linkrow{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+/* lists of choosable rows (hierarchy) */
+.pick{display:flex;flex-direction:column}
+.pick button{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 8px 8px calc(8px + var(--lv,0) * 14px);border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:var(--text-body);text-align:left;cursor:pointer;transition:background-color 160ms cubic-bezier(.22,1,.36,1)}
+.pick button:first-child{border-top:0}
+.pick button:hover{background:var(--hover)}
+.pick button:focus-visible{outline:none;background:var(--hover);box-shadow:inset 0 0 0 1px var(--ink)}
+.pick button[aria-pressed=true]{background:var(--paper-sunken);font-weight:700}
+.pick button .nm{flex:1 1 auto}
+.slides{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.slides figure{flex:0 0 min(560px,88%);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:8px}
+.slides img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+.slides figcaption{font:var(--text-body-small);color:var(--ink-muted)}
+.card-face{min-height:200px;display:grid;place-items:center;text-align:center;padding:24px 8px;cursor:pointer;transition:background-color 160ms cubic-bezier(.22,1,.36,1)}
+.card-face:hover{background:var(--hover)}
+.card-face:focus-visible{outline:none;background:var(--hover);box-shadow:inset 0 0 0 1px var(--ink)}
+.card-face .t{font:var(--text-title);letter-spacing:-.02em}
+.card-face .b{font:var(--text-body);font-size:18px;line-height:28px;max-width:46ch}
+.pbar-btn{display:flex}
+@media (max-width:1023.98px){.sel-pbar~.sel-page .sel-page-head{display:none}.sel-shell[data-menu]>.sel-side>.side-top{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="sel" data-key="study:COURSE:LECTURE">
+<div class="sel-shell" id="shell">
+  <header class="sel-pbar">
+    <h2 class="sel-pbar-title">TOPIC<span class="sel-stop">.</span></h2>
+    <div class="sel-pbar-end"><button class="sel-iconbtn" type="button" id="menu-btn" aria-expanded="false" aria-label="Open sections"><i class="sel-icon sel-i-menu"></i></button></div>
+  </header>
+  <nav class="sel-side" aria-label="Sections" id="side">
+    <div class="side-top"><b>TOPIC</b><span>COURSE, lecture N</span></div>
+    <div id="navlinks" style="display:contents"></div>
+    <div class="sel-side-fill"></div>
+    <div class="side-prog" id="meter"><div class="row"><span class="sel-meter" style="--n:10;--k:0" role="img" aria-label="0 checks answered"><i></i></span><span class="sel-num">0/0</span></div><span class="sel-small">Checks answered. Saved in this browser.</span></div>
+  </nav>
+  <main class="sel-page">
+    <!-- Page title alone: no subtitle line under it (Selective V2 rule). -->
+    <header class="sel-page-head"><div><h1>TOPIC<span class="sel-stop">.</span></h1></div></header>
+
+    <!-- Overview: the live picture of the topic's core mechanism, beside the lecture's facts. -->
+    <div class="sel-grid sel-grid-main" style="margin-top:0">
+      <section class="sel-frame">
+        <header class="sel-frame-top"><div class="sel-frame-title"><h2>LIVE MECHANISM TITLE</h2></div><div class="sel-frame-data"><span class="sel-data"><i class="sel-dot sel-dot-muted sel-dot-ring"></i>Running</span></div></header>
+        <div class="sel-frame-body" id="hero"><!-- built by the topic script --></div>
+      </section>
+      <section class="sel-frame">
+        <header class="sel-frame-top"><div class="sel-frame-title"><h2>Lecture N</h2></div></header>
+        <div class="sel-frame-body"><dl class="sel-facts">
+          <div><dt>Course</dt><dd class="sel-num">CODE</dd></div>
+          <div><dt>Lecturer</dt><dd>NAME</dd></div>
+          <div><dt>Date</dt><dd class="sel-num">D Mon YYYY</dd></div>
+          <div><dt>Slides</dt><dd class="sel-num">NN</dd></div>
+          <div><dt>Checks</dt><dd class="sel-num" id="f-mcq">0</dd></div>
+          <div><dt>Exam questions</dt><dd class="sel-num">N</dd></div>
+        </dl></div>
+      </section>
+    </div>
+
+<!-- One <section class="sec"> per concept. data-title = short sidebar name; data-pages = PDF pages of its slides (adds
+     "Show original slides" and a slides frame); data-note = text shown instead when slides can't be shown.
+     Mode is a category dot + word in the head: Try first (data-1), Read first (data-4), Hands-on / Your turn / Review / Test (data-5). -->
+<section class="sec" id="concept-1" data-title="Short name" data-pages="2,3">
+  <div class="sec-head"><h2>Heading that names the idea</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-1)"></i>Try first</span></div>
+  <!-- Predict gate: a frame, question first, optional textarea (saved), reveal button in the foot. Core JS wires it. -->
+  <section class="sel-frame gate"><header class="sel-frame-top"><div class="sel-frame-title"><h3>Predict first</h3></div><div class="sel-frame-data"><span class="sel-data gst"></span></div></header><div class="sel-frame-body"><p class="q">QUESTION THE LEARNER CAN WORK OUT BEFORE READING?</p><div class="sel-field sel-field-wide"><label>Your guess</label><textarea class="sel-input" rows="2"></textarea></div><div class="reveal ga" hidden><div class="sel-group">Answer</div><p>ANSWER AND WHY.</p></div></div><footer class="sel-frame-foot"><button class="sel-btn sel-btn-good sel-btn-sm gbtn" type="button">Show answer</button></footer></section>
+  <!-- Text beside its widget: sel-grid with sel-col-6 / 7+5. Prose stays within the measure. -->
+  <div class="sel-grid">
+    <div class="prose sel-col-6"><p>EXPLANATION IN YOUR OWN WORDS. Every fact on the slides appears somewhere on the page.</p></div>
+    <section class="sel-frame sel-col-6">
+      <header class="sel-frame-top"><div class="sel-frame-title"><h3>WIDGET NAME</h3></div><div class="sel-frame-data"><span class="sel-data" id="w1-st"></span><button class="sel-iconbtn" type="button" id="w1-reset" aria-label="Start over"><i class="sel-icon sel-i-refresh"></i></button></div></header>
+      <div class="sel-frame-body" id="w1"><!-- the topic script builds the widget; its state goes in the border as a dot and a word --></div>
+      <footer class="sel-frame-foot"><button class="sel-btn sel-btn-good sel-btn-sm" type="button" id="w1-step">Next step</button></footer>
+    </section>
+  </div>
+  <!-- Checks: rendered from STUDY.mcq. Two per row. -->
+  <div class="sel-grid"><div class="sel-col-6" data-mcq="m1"></div><div class="sel-col-6" data-mcq="m2"></div></div>
+</section>
+
+<section class="sec" id="concept-2" data-title="Short name" data-pages="4">
+  <div class="sec-head"><h2>A definitions section</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-4)"></i>Read first</span></div>
+  <section class="sel-frame">
+    <header class="sel-frame-top"><div class="sel-frame-title"><h3>Definition</h3></div><div class="sel-frame-data"><span class="sel-data"><span class="sel-num">3</span> parts</span></div></header>
+    <div class="sel-frame-body"><dl class="sel-facts"><div><dt>Term</dt><dd>Meaning</dd></div></dl></div>
+  </section>
+  <div class="sel-grid"><div class="sel-col-6" data-mcq="m3"></div></div>
+</section>
+
+<section class="sec" id="practice" data-title="Exam practice" data-pages="">
+  <div class="sec-head"><h2>Exam-style practice</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-5)"></i>Your turn</span></div>
+  <div class="sel-grid">
+    <section class="sel-frame sel-col-7">
+      <header class="sel-frame-top"><div class="sel-frame-title"><h3>Learning goals</h3></div><div class="sel-frame-data"><span class="sel-data" id="goal-st"></span></div></header>
+      <div class="sel-frame-body" id="goals">
+        <label class="sel-check"><input type="checkbox" data-g="g1"><i class="sel-box"></i><span>LEARNING GOAL FROM THE LAST SLIDE.</span></label>
+      </div>
+    </section>
+    <div class="prose sel-col-5"><p>Tick a goal when you could do it on paper without this page. Each question works like a tutorial: write your attempt first, open hints one at a time only when you're stuck, then compare with the model answer and grade yourself honestly.</p></div>
+  </div>
+  <div class="sel-stack"><div data-open="o1"></div></div>
+</section>
+
+<section class="sec" id="cards" data-title="Flashcards">
+  <div class="sec-head"><h2>Flashcards</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-5)"></i>Review</span></div>
+  <section class="sel-frame" id="cardbox" style="max-width:780px"></section>
+</section>
+
+<section class="sec" id="quiz" data-title="Final quiz">
+  <div class="sec-head"><h2>Final quiz</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-5)"></i>Test</span></div>
+  <section class="sel-frame" id="quizbox" style="max-width:780px"></section>
+</section>
+
+    <p class="small muted" style="margin:0">Built from SOURCE. Slide images are from that material. Your answers and progress are saved only in this browser.</p>
+  </main>
+</div>
+
+<script>
+/* map PDF page -> printed slide number if they differ (e.g. a skipped slide); else p=>p */
+window.SLIDE_NO=p=>p;
+window.STUDY={
+ mcq:{
+  m1:{q:"Question text (HTML allowed)",o:["Option A","Option B","Option C","Option D"],a:1,why:"Why the right answer is right.",notes:{0:"Why A is tempting but wrong.",2:"..."}},
+  m2:{q:"...",o:["...","..."],a:0,why:"..."},
+  m3:{q:"...",o:["...","...","..."],a:2,why:"..."},
+  f1:{q:"Quiz-only question (not placed in a section)",o:["...","..."],a:0,why:"..."}
+ },
+ final:["m1","m2","m3","f1"],
+ open:{
+  o1:{q:"Exam-style question",hints:["Gentle nudge","More specific","Almost the method"],answer:"<p>Model answer, written as a full-marks exam answer.</p>"}
+ },
+ cards:[["Term","Definition or fact"]]
+};
+</script>
+
+<script>
+/*CORE-JS-START*/
+{
+const D=window.STUDY,KEY=document.body.dataset.key||"study";
+let S={mcq:{},open:{},cards:{},gates:{},goals:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const L="ABCDEFGH";
+const data=(tone,word,ring)=>`<i class="sel-dot sel-dot-${tone}${ring?" sel-dot-ring":""}"></i>${word}`;
+const pages=s=>(s||"").split(",").map(x=>x.trim()).filter(Boolean).map(Number);
+const slideNo=p=>window.SLIDE_NO?window.SLIDE_NO(p):p;
+const frame=(title,dataHTML,body,foot)=>`<header class="sel-frame-top"><div class="sel-frame-title"><h3>${title}</h3></div><div class="sel-frame-data">${dataHTML||""}</div></header><div class="sel-frame-body">${body}</div>${foot?`<footer class="sel-frame-foot">${foot}</footer>`:""}`;
+/* slides: a quiet link in the section head opens a frame with the original slides */
+document.querySelectorAll("section.sec").forEach(sec=>{
+  const ps=pages(sec.dataset.pages),sh=sec.querySelector(".sec-head");if(!sh)return;
+  if(!ps.length){if(sec.dataset.note){const n=document.createElement("span");n.className="small muted";n.style.marginLeft="auto";n.textContent=sec.dataset.note;sh.appendChild(n)}return}
+  const lab=ps.length>1?`slides ${slideNo(ps[0])}–${slideNo(ps[ps.length-1])}`:`slide ${slideNo(ps[0])}`;
+  const b=document.createElement("button");b.className="sel-action";b.type="button";b.textContent=`Show original ${lab}`;b.setAttribute("aria-expanded","false");sh.appendChild(b);
+  const box=document.createElement("section");box.className="sel-frame";box.hidden=true;sh.after(box);
+  b.onclick=()=>{const open=box.hidden;box.hidden=!open;b.setAttribute("aria-expanded",open);b.textContent=(open?"Hide original ":"Show original ")+lab;
+    if(open&&!box.childElementCount){box.innerHTML=frame(`Original ${lab}`,`<span class="sel-data"><span class="sel-num">${ps.length}</span> ${ps.length>1?"slides":"slide"}</span><button class="sel-iconbtn" type="button" data-s="-1" aria-label="Previous slide"><i class="sel-icon sel-i-caret-left"></i></button><button class="sel-iconbtn" type="button" data-s="1" aria-label="Next slide"><i class="sel-icon sel-i-caret-right"></i></button>`,`<div class="slides">${ps.map(p=>`<figure><img loading="lazy" src="slides/p${String(p).padStart(2,"0")}.webp" alt="Original lecture slide ${slideNo(p)}"><figcaption>Slide ${slideNo(p)}</figcaption></figure>`).join("")}</div>`);
+      const sl=box.querySelector(".slides");box.querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>{const w=sl.querySelector("figure").offsetWidth+16;sl.scrollBy({left:+x.dataset.s*w,behavior:"smooth"})})}};
+});
+/* MCQ */
+const mcqState=id=>!(id in S.mcq)?data("muted","Not answered",1):S.mcq[id]?data("good","Right first time"):data("bad","Wrong first time");
+function bindMCQ(el,id,opts={}){
+  const m=D.mcq[id];if(!m)return;
+  const body=`<p class="q">${m.q}</p><div class="opts">${m.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}"><span class="k">${L[i]}</span><span class="ot">${o}</span><span class="res"></span></button>`).join("")}</div><div class="qnote" hidden></div>`;
+  if(opts.bare)el.innerHTML=body;else{el.classList.add("sel-frame");el.innerHTML=frame("Check",`<span class="sel-data mst">${mcqState(id)}</span>`,body)}
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const pick=+b.dataset.i,ok=pick===m.a;
+    el.querySelectorAll(".opt").forEach((x,i)=>{x.disabled=true;if(i===m.a)x.querySelector(".res").innerHTML=`<span class="sel-data">${data("good","Correct")}</span>`;else if(i===pick)x.querySelector(".res").innerHTML=`<span class="sel-data">${data("bad","Your answer")}</span>`;if(i===pick)x.classList.add("picked")});
+    const w=el.querySelector(".qnote"),note=!ok&&m.notes&&m.notes[pick]?`<p>${m.notes[pick]}</p>`:"";w.hidden=false;
+    w.innerHTML=`<div class="sel-notice${ok?"":" sel-notice-bad"}"><div><b>${ok?"Correct.":"Not quite: the answer is "+L[m.a]+"."}</b> ${note?m.notes[pick]+" ":""}${m.why}</div></div><div class="linkrow"><button type="button" class="sel-action again">Try again</button></div>`;
+    w.querySelector(".again").onclick=()=>bindMCQ(el,id,opts);
+    if(!opts.quiz){if(!(id in S.mcq)){S.mcq[id]=ok;save()}const st=el.querySelector(".mst");if(st)st.innerHTML=mcqState(id);progress()}
+    opts.after&&opts.after(ok)});
+}
+document.querySelectorAll("[data-mcq]").forEach(el=>bindMCQ(el,el.dataset.mcq));
+/* predict gates */
+document.querySelectorAll(".gate").forEach((g,k)=>{
+  const gid=(g.closest("section.sec")||{}).id+"-"+k,ta=g.querySelector("textarea"),btn=g.querySelector(".gbtn"),ga=g.querySelector(".ga"),st=g.querySelector(".gst");
+  const lab=g.querySelector(".sel-field label");if(ta&&lab){ta.id="ga-"+gid;lab.htmlFor=ta.id}
+  const paint=()=>{st.innerHTML=ga.hidden?((S.gates[gid]||{}).r?data("good","Seen before"):data("muted","Not revealed",1)):data("good","Revealed")};
+  if(ta){ta.value=(S.gates[gid]&&S.gates[gid].t)||"";ta.oninput=()=>{S.gates[gid]={...(S.gates[gid]||{}),t:ta.value};save()}}
+  btn.onclick=()=>{ga.hidden=!ga.hidden;btn.textContent=ga.hidden?"Show answer":"Hide answer";btn.classList.toggle("sel-btn-good",ga.hidden);btn.classList.toggle("sel-btn-neutral",!ga.hidden);if(!ga.hidden){S.gates[gid]={...(S.gates[gid]||{}),r:1};save()}paint()};
+  paint();
+});
+/* open questions */
+const gradeData=g=>g==="Got it"?data("good","Got it"):g==="Partly"?data("warn","Partly"):g==="Missed it"?data("bad","Missed it"):data("muted","Not graded",1);
+document.querySelectorAll("[data-open]").forEach((el,k)=>{
+  const id=el.dataset.open,o=D.open[id];if(!o)return;el.classList.add("sel-frame");const st=S.open[id]||{};
+  el.innerHTML=frame(`Question ${k+1}`,`<span class="sel-data ost">${gradeData(st.g)}</span>`,`<p>${o.q}</p><div class="sel-field sel-field-wide"><label for="oa-${id}">Your attempt</label><textarea id="oa-${id}" class="sel-input" rows="4"></textarea></div><div class="hs reveal"></div><div class="linkrow"><button type="button" class="sel-action hb">Show hint 1 of ${o.hints.length}</button><button type="button" class="sel-action ab">Show model answer</button></div><div class="ans reveal" hidden></div>`);
+  const ta=el.querySelector("textarea"),hs=el.querySelector(".hs"),hb=el.querySelector(".hb"),ab=el.querySelector(".ab"),an=el.querySelector(".ans"),os=el.querySelector(".ost");
+  ta.value=st.t||"";ta.oninput=()=>{S.open[id]={...(S.open[id]||{}),t:ta.value};save()};
+  let h=0;hb.onclick=()=>{if(h>=o.hints.length)return;hs.insertAdjacentHTML("beforeend",`<div class="sel-group">Hint ${h+1}</div><p>${o.hints[h]}</p>`);h++;if(h>=o.hints.length)hb.remove();else hb.textContent=`Show hint ${h+1} of ${o.hints.length}`};
+  ab.onclick=()=>{ab.remove();an.hidden=false;an.innerHTML=`<div class="sel-group">Model answer</div>${o.answer}<div class="sel-group">How did you do?</div><div class="linkrow" role="radiogroup" aria-label="Grade yourself">${["Got it","Partly","Missed it"].map(g=>`<label class="sel-radio"><input type="radio" name="g-${id}" value="${g}"${(S.open[id]||{}).g===g?" checked":""}><i class="sel-ring"></i><span>${g}</span></label>`).join("")}${o.load?`<button type="button" class="sel-action ld">Run this machine in the simulator</button>`:""}</div>`;
+    an.querySelectorAll("input[type=radio]").forEach(r=>r.onchange=()=>{S.open[id]={...(S.open[id]||{}),g:r.value};save();os.innerHTML=gradeData(r.value)});
+    const ld=an.querySelector(".ld");if(ld)ld.onclick=()=>window.STUDY_LOAD&&window.STUDY_LOAD(o.load)};
+});
+/* goals */
+{const gs=[...document.querySelectorAll("#goals input[data-g]")],gst=document.getElementById("goal-st");
+ const paint=()=>{const n=gs.filter(c=>c.checked).length;gst.innerHTML=`<span class="sel-meter" style="--n:${gs.length};--k:${n}" role="img" aria-label="${n} of ${gs.length} goals ticked"><i></i></span><span class="sel-num">${n}/${gs.length}</span>`};
+ gs.forEach(c=>{c.checked=!!S.goals[c.dataset.g];c.onchange=()=>{S.goals[c.dataset.g]=c.checked;save();paint()}});paint()}
+/* flashcards */
+const cb=document.getElementById("cardbox");
+if(cb&&D.cards){let order=D.cards.map((_,i)=>i),i=0,back=false;
+  const draw=()=>{const c=D.cards[order[i]],known=Object.values(S.cards).filter(v=>v==="k").length,n=D.cards.length;
+    cb.innerHTML=frame(`Card <span class="sel-num">${i+1}</span> of <span class="sel-num">${order.length}</span>`,`<span class="sel-data">${back?data("good","Answer"):data("muted","Question",1)}</span><span class="sel-meter" style="--n:12;--k:${Math.round(known/n*12)}" role="img" aria-label="${known} of ${n} cards known"><i></i></span><span class="sel-data"><span class="sel-num">${known}/${n}</span> known</span><button class="sel-iconbtn" type="button" data-a="prev" aria-label="Previous card"><i class="sel-icon sel-i-caret-left"></i></button><button class="sel-iconbtn" type="button" data-a="next" aria-label="Next card"><i class="sel-icon sel-i-caret-right"></i></button>`,
+      `<div class="card-face" role="button" tabindex="0" aria-label="Flip card">${back?`<div class="b">${c[1]}</div>`:`<div class="t">${c[0]}</div>`}</div><div class="linkrow"><button type="button" class="sel-action" data-a="shuf">Shuffle</button><span class="small muted">Press the card to flip it.</span></div>`,
+      `<button class="sel-btn sel-btn-neutral sel-btn-sm" type="button" data-a="again">Review again</button><button class="sel-btn sel-btn-good sel-btn-sm" type="button" data-a="know">I knew it</button>`);
+    cb.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a));const f=cb.querySelector(".card-face");f.onclick=()=>act("flip");f.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();act("flip")}}};
+  const act=a=>{if(a==="flip")back=!back;else if(a==="next"){i=(i+1)%order.length;back=false}else if(a==="prev"){i=(i-1+order.length)%order.length;back=false}else if(a==="shuf"){order.sort(()=>Math.random()-.5);i=0;back=false}else if(a==="know"||a==="again"){S.cards[order[i]]=a==="know"?"k":"a";save();i=(i+1)%order.length;back=false}draw();if(a==="flip"){const f=cb.querySelector(".card-face");f&&f.focus({preventScroll:true})}};
+  draw();
+}
+/* final quiz */
+const qb=document.getElementById("quizbox");
+if(qb&&D.final){let ids=[],k=0,score=0,wrong=[];
+  const start=list=>{ids=list.slice();k=0;score=0;wrong=[];ask()};
+  const ask=()=>{if(k>=ids.length)return end();const id=ids[k];
+    qb.innerHTML=frame(`Question <span class="sel-num">${k+1}</span> of <span class="sel-num">${ids.length}</span>`,`<span class="sel-meter" style="--n:12;--k:${Math.round(k/ids.length*12)}" role="img" aria-label="${k} of ${ids.length} done"><i></i></span><span class="sel-data">Score <span class="sel-num">${score}</span></span>`,`<div class="qq"></div>`,`<button type="button" class="sel-btn sel-btn-good sel-btn-sm nx" disabled>${k+1<ids.length?"Next question":"See result"}</button>`);
+    bindMCQ(qb.querySelector(".qq"),id,{quiz:true,bare:true,after:ok=>{if(ok)score++;else wrong.push(id);const n=qb.querySelector(".nx");n.disabled=false;n.onclick=()=>{k++;ask()};const ag=qb.querySelector(".again");if(ag)ag.remove()}})};
+  const end=()=>{qb.innerHTML=frame("Result",`<span class="sel-data">${score===ids.length?data("good","All right"):data("warn",wrong.length+" to revisit")}</span>`,
+    `<div class="sel-stats"><div class="sel-stat"><span class="sel-stat-value">${score}<span class="sel-stat-unit">/${ids.length}</span></span><span class="sel-stat-label">Answered right</span></div></div>${wrong.length?`<div class="sel-group">To revisit <span class="sel-num">${wrong.length}</span></div><ul class="sel-rows">${wrong.map(id=>{const el=document.querySelector(`[data-mcq="${id}"]`),sec=el?el.closest("section.sec"):null;return `<li><div class="sel-row-text"><span>${D.mcq[id].q.replace(/<[^>]+>/g,"")}</span></div>${sec?`<a class="sel-action" href="#${sec.id}">${sec.dataset.title}</a>`:""}</li>`}).join("")}</ul>`:`<p>Everything right. Try the exam-style questions next.</p>`}`,
+    `${wrong.length?`<button type="button" class="sel-btn sel-btn-neutral sel-btn-sm" id="qa">Start over</button><button type="button" class="sel-btn sel-btn-good sel-btn-sm" id="qw">Retry the ${wrong.length} wrong</button>`:`<button type="button" class="sel-btn sel-btn-good sel-btn-sm" id="qa">Start over</button>`}`);
+    const qw=document.getElementById("qw");if(qw){const w=wrong.slice();qw.onclick=()=>start(w)}document.getElementById("qa").onclick=()=>start(D.final)};
+  qb.innerHTML=frame("Final quiz",`<span class="sel-data"><span class="sel-num">${D.final.length}</span> questions</span>`,`<p>Questions from the whole lecture, one at a time. This score is separate from the checks above, so you can take it as often as you like.</p>`,`<button type="button" class="sel-btn sel-btn-good sel-btn-sm" id="qs">Start the quiz</button>`);
+  document.getElementById("qs").onclick=()=>start(D.final);
+}
+/* sidebar nav, phone menu, progress */
+const shell=document.getElementById("shell"),mb=document.getElementById("menu-btn");
+const setMenu=open=>{if(open)shell.setAttribute("data-menu","");else shell.removeAttribute("data-menu");mb.setAttribute("aria-expanded",open);mb.setAttribute("aria-label",open?"Close sections":"Open sections");mb.innerHTML=`<i class="sel-icon sel-i-${open?"close":"menu"}"></i>`};
+mb.onclick=()=>setMenu(!shell.hasAttribute("data-menu"));
+const secs=[...document.querySelectorAll("section.sec[data-title]")],nl=document.getElementById("navlinks");
+nl.innerHTML=secs.map(s=>`<a class="sel-nav" href="#${s.id}" data-s="${s.id}"><i class="sel-dot"></i><span class="nl">${s.dataset.title}</span><span class="sel-data"></span></a>`).join("");
+nl.querySelectorAll("a").forEach(a=>a.onclick=()=>setMenu(false));
+function progress(){
+  const all=[...document.querySelectorAll("[data-mcq]")].map(e=>e.dataset.mcq),done=all.filter(id=>id in S.mcq),ok=done.filter(id=>S.mcq[id]);
+  const mt=document.getElementById("meter"),me=mt.querySelector(".sel-meter");me.style.setProperty("--k",Math.round(done.length/all.length*10));me.setAttribute("aria-label",`${done.length} of ${all.length} checks answered, ${ok.length} right first time`);
+  mt.querySelector(".sel-num").textContent=`${done.length}/${all.length}`;mt.querySelector(".sel-small").textContent=`Checks answered, ${ok.length} right first time. Saved in this browser.`;
+  secs.forEach(s=>{const ids=[...s.querySelectorAll("[data-mcq]")].map(e=>e.dataset.mcq),a=nl.querySelector(`[data-s="${s.id}"] .sel-data`);if(!ids.length){a.innerHTML="";return}const n=ids.filter(id=>id in S.mcq).length;a.innerHTML=`<span class="sel-num">${n}/${ids.length}</span>`});
+  const f=document.getElementById("f-mcq");if(f)f.textContent=all.length;
+}
+progress();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.querySelectorAll("a").forEach(a=>{if(a.dataset.s===e.target.id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}),{rootMargin:"-30% 0px -65% 0px"});
+secs.forEach(s=>io.observe(s));
+}
+/*CORE-JS-END*/
+</script>
+
+<script>
+{
+/* ---- topic script: hero mechanism, widgets, simulators. Wrap in { }, declare before use.
+   Widget state goes in its frame border as a dot and a word; write icon classes out in full (sel-i-NAME) so prepare_site.py keeps them. ---- */
+}
+</script>
+<script src="ds/scrollbars.js"></script>
+</body>
+</html>

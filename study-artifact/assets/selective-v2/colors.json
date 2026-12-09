@@ -1,0 +1,108 @@
+{
+ "version": 2,
+ "about": "Colour registry for pages and apps (README, Colour). Meaning colours are fixed tokens. The data palette is taken in order from the start; entries with a meaning are skipped when taking colours in order. A meaning never changes (ask Tobias). New colours are appended at the end only, after review, with a light and a dark value.",
+ "meanings": {
+  "good": "accent",
+  "bad": "danger",
+  "warning": "warning",
+  "neutral": "ink-muted"
+ },
+ "palette": [
+  {
+   "n": 1,
+   "token": "data-1",
+   "name": "slate",
+   "light": "#3d5a80",
+   "dark": "#7f9fcb",
+   "meaning": null
+  },
+  {
+   "n": 2,
+   "token": "data-2",
+   "name": "plum",
+   "light": "#7a4069",
+   "dark": "#c07aab",
+   "meaning": null
+  },
+  {
+   "n": 3,
+   "token": "data-3",
+   "name": "olive",
+   "light": "#5f6a24",
+   "dark": "#a3ae5a",
+   "meaning": null
+  },
+  {
+   "n": 4,
+   "token": "data-4",
+   "name": "teal",
+   "light": "#2e6b78",
+   "dark": "#62b0bf",
+   "meaning": null
+  },
+  {
+   "n": 5,
+   "token": "data-5",
+   "name": "indigo",
+   "light": "#4d4a8f",
+   "dark": "#8f8cd6",
+   "meaning": null
+  },
+  {
+   "n": 6,
+   "token": "data-6",
+   "name": "umber",
+   "light": "#7a5236",
+   "dark": "#c0906a",
+   "meaning": null
+  },
+  {
+   "n": 7,
+   "token": "data-7",
+   "name": "rose",
+   "light": "#9c4a63",
+   "dark": "#d27f9b",
+   "meaning": null
+  },
+  {
+   "n": 8,
+   "token": "data-8",
+   "name": "moss",
+   "light": "#4f6b3a",
+   "dark": "#86ad6c",
+   "meaning": null
+  },
+  {
+   "n": 9,
+   "token": "data-9",
+   "name": "violet",
+   "light": "#6a4f8a",
+   "dark": "#a58bd0",
+   "meaning": "list:hermes"
+  },
+  {
+   "n": 10,
+   "token": "data-10",
+   "name": "petrol",
+   "light": "#2f5d73",
+   "dark": "#6fb0cf",
+   "meaning": "list:uni"
+  },
+  {
+   "n": 11,
+   "token": "data-11",
+   "name": "sienna",
+   "light": "#8a5a44",
+   "dark": "#d08c6f",
+   "meaning": "list:music"
+  },
+  {
+   "n": 12,
+   "token": "data-12",
+   "name": "sage",
+   "light": "#50695a",
+   "dark": "#8fb8a3",
+   "meaning": "list:life"
+  }
+ ]
+}

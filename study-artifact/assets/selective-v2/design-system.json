@@ -1,0 +1,958 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "at": "2026-11-26T15:35:10Z",
+  "v": 1
+ },
+ "title": "Selective V2",
+ "namespace": "Selective2",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18",
+   "global": "React"
+  },
+  {
+   "name": "react-dom",
+   "version": "18",
+   "global": "ReactDOM"
+  }
+ ],
+ "sections": {},
+ "groups": [
+  "Logo",
+  "Icons"
+ ],
+ "assetGroups": {
+  "Logo": {
+   "name": "Logo",
+   "tile": "l",
+   "order": [
+    "selective-lockup.svg",
+    "selective-mark.svg",
+    "selective-lockup-dark.svg",
+    "selective-mark-dark.svg"
+   ],
+   "files": {
+    "selective-lockup.svg": {
+     "name": "selective-lockup.svg",
+     "blob": "34b317bd177ca16b7ecfdb386b189df8",
+     "size": 3932,
+     "type": "image/svg+xml"
+    },
+    "selective-mark.svg": {
+     "name": "selective-mark.svg",
+     "blob": "1201b37778b48429e9d5229335f9249d",
+     "size": 645,
+     "type": "image/svg+xml"
+    },
+    "selective-lockup-dark.svg": {
+     "name": "selective-lockup-dark.svg",
+     "blob": "755884cabbb1f7d35a89242d9f701ce8",
+     "size": 3932,
+     "type": "image/svg+xml"
+    },
+    "selective-mark-dark.svg": {
+     "name": "selective-mark-dark.svg",
+     "blob": "fa8dfb44ee79aeddd9c88d14c00f7e61",
+     "size": 645,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "s",
+   "order": [
+    "arrow-left.svg",
+    "arrow-right.svg",
+    "arrow-up.svg",
+    "arrow-down.svg",
+    "arrow-up-right.svg",
+    "arrow-down-left.svg",
+    "chevron-left.svg",
+    "chevron-right.svg",
+    "chevron-up.svg",
+    "chevron-down.svg",
+    "chevrons-up-down.svg",
+    "chevrons-left.svg",
+    "chevrons-right.svg",
+    "undo.svg",
+    "redo.svg",
+    "refresh.svg",
+    "plus.svg",
+    "minus.svg",
+    "close.svg",
+    "check.svg",
+    "check-all.svg",
+    "edit.svg",
+    "trash.svg",
+    "copy.svg",
+    "clipboard.svg",
+    "download.svg",
+    "upload.svg",
+    "share.svg",
+    "link.svg",
+    "external.svg",
+    "search.svg",
+    "filter.svg",
+    "sort.svg",
+    "send.svg",
+    "attach.svg",
+    "save.svg",
+    "pin.svg",
+    "star.svg",
+    "bookmark.svg",
+    "archive.svg",
+    "expand.svg",
+    "collapse.svg",
+    "drag.svg",
+    "more.svg",
+    "more-vertical.svg",
+    "menu.svg",
+    "settings.svg",
+    "power.svg",
+    "log-in.svg",
+    "log-out.svg",
+    "home.svg",
+    "file.svg",
+    "file-text.svg",
+    "folder.svg",
+    "folder-open.svg",
+    "image.svg",
+    "note.svg",
+    "book.svg",
+    "text.svg",
+    "list.svg",
+    "tasks.svg",
+    "grid.svg",
+    "columns.svg",
+    "sidebar.svg",
+    "table.svg",
+    "tag.svg",
+    "flag.svg",
+    "hash.svg",
+    "inbox.svg",
+    "mail.svg",
+    "message.svg",
+    "code.svg",
+    "terminal.svg",
+    "site.svg",
+    "calendar.svg",
+    "clock.svg",
+    "hourglass.svg",
+    "activity.svg",
+    "chart-bar.svg",
+    "chart-line.svg",
+    "database.svg",
+    "server.svg",
+    "cpu.svg",
+    "network.svg",
+    "branch.svg",
+    "zap.svg",
+    "spark.svg",
+    "memory.svg",
+    "layers.svg",
+    "bot.svg",
+    "user.svg",
+    "users.svg",
+    "phone.svg",
+    "location.svg",
+    "mic.svg",
+    "lock.svg",
+    "unlock.svg",
+    "key.svg",
+    "shield.svg",
+    "shield-check.svg",
+    "vault.svg",
+    "eye.svg",
+    "eye-off.svg",
+    "bell.svg",
+    "info.svg",
+    "warning.svg",
+    "error.svg",
+    "success.svg",
+    "help.svg",
+    "dot.svg",
+    "loader.svg",
+    "play.svg",
+    "pause.svg",
+    "stop.svg",
+    "sun.svg",
+    "contrast.svg",
+    "camera.svg",
+    "video.svg",
+    "music.svg",
+    "volume.svg",
+    "print.svg",
+    "zoom-in.svg",
+    "zoom-out.svg",
+    "cart.svg",
+    "credit-card.svg"
+   ],
+   "files": {
+    "arrow-left.svg": {
+     "name": "arrow-left.svg",
+     "blob": "6e3df4845074d92d650701b08f854604",
+     "size": 247,
+     "type": "image/svg+xml"
+    },
+    "arrow-right.svg": {
+     "name": "arrow-right.svg",
+     "blob": "9afeaf845d6292e2fcca6fd350046d64",
+     "size": 246,
+     "type": "image/svg+xml"
+    },
+    "arrow-up.svg": {
+     "name": "arrow-up.svg",
+     "blob": "2f36117a86be24e33306f7cd61c26c1f",
+     "size": 246,
+     "type": "image/svg+xml"
+    },
+    "arrow-down.svg": {
+     "name": "arrow-down.svg",
+     "blob": "212e0d7ef36a0c23bb035dcb653f701d",
+     "size": 246,
+     "type": "image/svg+xml"
+    },
+    "arrow-up-right.svg": {
+     "name": "arrow-up-right.svg",
+     "blob": "84c58c632a53bc39474d945cafa2793b",
+     "size": 245,
+     "type": "image/svg+xml"
+    },
+    "arrow-down-left.svg": {
+     "name": "arrow-down-left.svg",
+     "blob": "c9f01afce0255d91824f9af6b1ba6792",
+     "size": 245,
+     "type": "image/svg+xml"
+    },
+    "chevron-left.svg": {
+     "name": "chevron-left.svg",
+     "blob": "b971d4e7626fe9b27a771abd5f8bde2a",
+     "size": 239,
+     "type": "image/svg+xml"
+    },
+    "chevron-right.svg": {
+     "name": "chevron-right.svg",
+     "blob": "5d291ffe8b36eb8e7358d8e9aaab920b",
+     "size": 237,
+     "type": "image/svg+xml"
+    },
+    "chevron-up.svg": {
+     "name": "chevron-up.svg",
+     "blob": "8ced200b1684130ec393ebb9edccbce6",
+     "size": 238,
+     "type": "image/svg+xml"
+    },
+    "chevron-down.svg": {
+     "name": "chevron-down.svg",
+     "blob": "339bae88f2949b1d806d1ac367fa14fd",
+     "size": 237,
+     "type": "image/svg+xml"
+    },
+    "chevrons-up-down.svg": {
+     "name": "chevrons-up-down.svg",
+     "blob": "646c6451dd513fd0cca2c87f1aa8f865",
+     "size": 250,
+     "type": "image/svg+xml"
+    },
+    "chevrons-left.svg": {
+     "name": "chevrons-left.svg",
+     "blob": "207b976e49c68e3e05fbb60ef330ccd1",
+     "size": 253,
+     "type": "image/svg+xml"
+    },
+    "chevrons-right.svg": {
+     "name": "chevrons-right.svg",
+     "blob": "d782df2fabb89fa63894e6256f6931ae",
+     "size": 250,
+     "type": "image/svg+xml"
+    },
+    "undo.svg": {
+     "name": "undo.svg",
+     "blob": "91be15e2d31368a83dc2518621056d41",
+     "size": 248,
+     "type": "image/svg+xml"
+    },
+    "redo.svg": {
+     "name": "redo.svg",
+     "blob": "f10149db17dc091d1aaba4341059f140",
+     "size": 249,
+     "type": "image/svg+xml"
+    },
+    "refresh.svg": {
+     "name": "refresh.svg",
+     "blob": "710a3a006b36b2b0f05861ba2065c390",
+     "size": 272,
+     "type": "image/svg+xml"
+    },
+    "plus.svg": {
+     "name": "plus.svg",
+     "blob": "13153e0274924052d3d914383b58ad0c",
+     "size": 241,
+     "type": "image/svg+xml"
+    },
+    "minus.svg": {
+     "name": "minus.svg",
+     "blob": "93cb84bee1b5e5cff08e25f894e2aa01",
+     "size": 233,
+     "type": "image/svg+xml"
+    },
+    "close.svg": {
+     "name": "close.svg",
+     "blob": "be2f6d5fbb36b295c7a4141f39873318",
+     "size": 245,
+     "type": "image/svg+xml"
+    },
+    "check.svg": {
+     "name": "check.svg",
+     "blob": "18b42232b2b6c73317d4e5e0faaec197",
+     "size": 243,
+     "type": "image/svg+xml"
+    },
+    "check-all.svg": {
+     "name": "check-all.svg",
+     "blob": "f00b27d8a8f22ac7cadeccbd6b6983dc",
+     "size": 264,
+     "type": "image/svg+xml"
+    },
+    "edit.svg": {
+     "name": "edit.svg",
+     "blob": "b5a034eaf33322c21ed822a4b94cf2f6",
+     "size": 262,
+     "type": "image/svg+xml"
+    },
+    "trash.svg": {
+     "name": "trash.svg",
+     "blob": "ae1096bd7859cf46dfcb4bb1a6b5c521",
+     "size": 275,
+     "type": "image/svg+xml"
+    },
+    "copy.svg": {
+     "name": "copy.svg",
+     "blob": "f0ac8509f12efe824af23730062cb07c",
+     "size": 253,
+     "type": "image/svg+xml"
+    },
+    "clipboard.svg": {
+     "name": "clipboard.svg",
+     "blob": "be26652e808d44b241e2b78eeeaedb78",
+     "size": 253,
+     "type": "image/svg+xml"
+    },
+    "download.svg": {
+     "name": "download.svg",
+     "blob": "521e7b2753a9874c7bebd7541aa0edea",
+     "size": 254,
+     "type": "image/svg+xml"
+    },
+    "upload.svg": {
+     "name": "upload.svg",
+     "blob": "e63864aca3b89358940748c8d74ef4ea",
+     "size": 253,
+     "type": "image/svg+xml"
+    },
+    "share.svg": {
+     "name": "share.svg",
+     "blob": "581738a991793bd9fc90412836c4f2fc",
+     "size": 453,
+     "type": "image/svg+xml"
+    },
+    "link.svg": {
+     "name": "link.svg",
+     "blob": "46af59d1b469de592d8dd53dff79d47b",
+     "size": 256,
+     "type": "image/svg+xml"
+    },
+    "external.svg": {
+     "name": "external.svg",
+     "blob": "30a0372659fc0373757460ae1fdac54b",
+     "size": 258,
+     "type": "image/svg+xml"
+    },
+    "search.svg": {
+     "name": "search.svg",
+     "blob": "e1515c116106c19bc15b78191b086512",
+     "size": 248,
+     "type": "image/svg+xml"
+    },
+    "filter.svg": {
+     "name": "filter.svg",
+     "blob": "e58f6288eb5264cd2a775a5933321a72",
+     "size": 248,
+     "type": "image/svg+xml"
+    },
+    "sort.svg": {
+     "name": "sort.svg",
+     "blob": "0d67da884e0ef9e0e7c8e55de19b3411",
+     "size": 266,
+     "type": "image/svg+xml"
+    },
+    "send.svg": {
+     "name": "send.svg",
+     "blob": "e5c8310e499516875ce43713995dc5a8",
+     "size": 255,
+     "type": "image/svg+xml"
+    },
+    "attach.svg": {
+     "name": "attach.svg",
+     "blob": "1a1feb79f891e05663096e94dce14c3d",
+     "size": 258,
+     "type": "image/svg+xml"
+    },
+    "save.svg": {
+     "name": "save.svg",
+     "blob": "9e4a04c8f38e62b7939d959aeb675fa2",
+     "size": 265,
+     "type": "image/svg+xml"
+    },
+    "pin.svg": {
+     "name": "pin.svg",
+     "blob": "ecce6ef65b6c786eb5a28bbe04357b6d",
+     "size": 255,
+     "type": "image/svg+xml"
+    },
+    "star.svg": {
+     "name": "star.svg",
+     "blob": "19015d59f17d22dfc53929e8806a772e",
+     "size": 298,
+     "type": "image/svg+xml"
+    },
+    "bookmark.svg": {
+     "name": "bookmark.svg",
+     "blob": "000b28185b54f10226f9d5caa00cac7b",
+     "size": 245,
+     "type": "image/svg+xml"
+    },
+    "archive.svg": {
+     "name": "archive.svg",
+     "blob": "0e4f7bdafdee4b828b76e37d739c5919",
+     "size": 257,
+     "type": "image/svg+xml"
+    },
+    "expand.svg": {
+     "name": "expand.svg",
+     "blob": "e7725be9a92396ce6c9210196a02c557",
+     "size": 263,
+     "type": "image/svg+xml"
+    },
+    "collapse.svg": {
+     "name": "collapse.svg",
+     "blob": "f54ff31e7209cbfa7c722bc83ca6d80a",
+     "size": 263,
+     "type": "image/svg+xml"
+    },
+    "drag.svg": {
+     "name": "drag.svg",
+     "blob": "e264d3cdbb023e46e4c75e6b5df620d5",
+     "size": 622,
+     "type": "image/svg+xml"
+    },
+    "more.svg": {
+     "name": "more.svg",
+     "blob": "2883c31f53942ba04a04b9c579d565b6",
+     "size": 410,
+     "type": "image/svg+xml"
+    },
+    "more-vertical.svg": {
+     "name": "more-vertical.svg",
+     "blob": "9e344db5573849c4118992f45c237769",
+     "size": 410,
+     "type": "image/svg+xml"
+    },
+    "menu.svg": {
+     "name": "menu.svg",
+     "blob": "85ff0a98ab38a6558e910b0eaa9ddab5",
+     "size": 248,
+     "type": "image/svg+xml"
+    },
+    "settings.svg": {
+     "name": "settings.svg",
+     "blob": "4493733fbf70930bf27eb1b498548298",
+     "size": 378,
+     "type": "image/svg+xml"
+    },
+    "power.svg": {
+     "name": "power.svg",
+     "blob": "4b623dde2af9ed2df68716d996819928",
+     "size": 249,
+     "type": "image/svg+xml"
+    },
+    "log-in.svg": {
+     "name": "log-in.svg",
+     "blob": "7d2822d9571c9877cec4f2c52d03453b",
+     "size": 259,
+     "type": "image/svg+xml"
+    },
+    "log-out.svg": {
+     "name": "log-out.svg",
+     "blob": "252b179c5931fa6f9cbed54f695a83fd",
+     "size": 258,
+     "type": "image/svg+xml"
+    },
+    "home.svg": {
+     "name": "home.svg",
+     "blob": "240b7a1bf1178840e1d87eca9e8632f5",
+     "size": 267,
+     "type": "image/svg+xml"
+    },
+    "file.svg": {
+     "name": "file.svg",
+     "blob": "af5b453db9f3f07c684501c7a576cb01",
+     "size": 250,
+     "type": "image/svg+xml"
+    },
+    "file-text.svg": {
+     "name": "file-text.svg",
+     "blob": "f216dbb449fe644b0ea15572a96f1f7a",
+     "size": 264,
+     "type": "image/svg+xml"
+    },
+    "folder.svg": {
+     "name": "folder.svg",
+     "blob": "d462531cbeaa70cb60a6bc8ecfc8a6eb",
+     "size": 243,
+     "type": "image/svg+xml"
+    },
+    "folder-open.svg": {
+     "name": "folder-open.svg",
+     "blob": "ec7bfbc52f20b34540a705d004fb5f01",
+     "size": 260,
+     "type": "image/svg+xml"
+    },
+    "image.svg": {
+     "name": "image.svg",
+     "blob": "1976af2c7ec553e10fbe0806f5d6f554",
+     "size": 330,
+     "type": "image/svg+xml"
+    },
+    "note.svg": {
+     "name": "note.svg",
+     "blob": "6c28584177c90a39ffd92b5dfea78993",
+     "size": 254,
+     "type": "image/svg+xml"
+    },
+    "book.svg": {
+     "name": "book.svg",
+     "blob": "75ae914e12d553f44d6796aac14b6ee2",
+     "size": 251,
+     "type": "image/svg+xml"
+    },
+    "text.svg": {
+     "name": "text.svg",
+     "blob": "1a09182f31d0bba5893c5180d62ffb48",
+     "size": 247,
+     "type": "image/svg+xml"
+    },
+    "list.svg": {
+     "name": "list.svg",
+     "blob": "031ec98555ea263338cfc827ca1b20d2",
+     "size": 460,
+     "type": "image/svg+xml"
+    },
+    "tasks.svg": {
+     "name": "tasks.svg",
+     "blob": "f64f16ed2b0304776805cbf3ce194a87",
+     "size": 267,
+     "type": "image/svg+xml"
+    },
+    "grid.svg": {
+     "name": "grid.svg",
+     "blob": "55077832fb6ab761dba38e7920ad5f6c",
+     "size": 275,
+     "type": "image/svg+xml"
+    },
+    "columns.svg": {
+     "name": "columns.svg",
+     "blob": "4e11107ae73f2ae3576e1d57e03eefce",
+     "size": 253,
+     "type": "image/svg+xml"
+    },
+    "sidebar.svg": {
+     "name": "sidebar.svg",
+     "blob": "59c0c4f7e46405519c4758be3274445a",
+     "size": 245,
+     "type": "image/svg+xml"
+    },
+    "table.svg": {
+     "name": "table.svg",
+     "blob": "417ea416dd10beb5838b9c82dbd5a388",
+     "size": 260,
+     "type": "image/svg+xml"
+    },
+    "tag.svg": {
+     "name": "tag.svg",
+     "blob": "6bf8954ea692cfa312bbb83a06e9f8ab",
+     "size": 312,
+     "type": "image/svg+xml"
+    },
+    "flag.svg": {
+     "name": "flag.svg",
+     "blob": "508192dde205598be9b00edd2f185644",
+     "size": 250,
+     "type": "image/svg+xml"
+    },
+    "hash.svg": {
+     "name": "hash.svg",
+     "blob": "5f2af474118bc32db22792092b9b90cc",
+     "size": 260,
+     "type": "image/svg+xml"
+    },
+    "inbox.svg": {
+     "name": "inbox.svg",
+     "blob": "cd3034237d4c20c9e295e835ffb559dc",
+     "size": 265,
+     "type": "image/svg+xml"
+    },
+    "mail.svg": {
+     "name": "mail.svg",
+     "blob": "46da9c9501f4902fcf4b3edacb9b246e",
+     "size": 250,
+     "type": "image/svg+xml"
+    },
+    "message.svg": {
+     "name": "message.svg",
+     "blob": "3820387826675733f17d3225a0246b7c",
+     "size": 249,
+     "type": "image/svg+xml"
+    },
+    "code.svg": {
+     "name": "code.svg",
+     "blob": "3c621d00c2d1a37ee4237f91b380ac45",
+     "size": 262,
+     "type": "image/svg+xml"
+    },
+    "terminal.svg": {
+     "name": "terminal.svg",
+     "blob": "310ecadfc97be00090ef235b265fcfa8",
+     "size": 258,
+     "type": "image/svg+xml"
+    },
+    "site.svg": {
+     "name": "site.svg",
+     "blob": "9bd1c6667c8e45cb37a98995e6604afa",
+     "size": 381,
+     "type": "image/svg+xml"
+    },
+    "calendar.svg": {
+     "name": "calendar.svg",
+     "blob": "981b1bdaf8e99f28afc41c65f6988dea",
+     "size": 331,
+     "type": "image/svg+xml"
+    },
+    "clock.svg": {
+     "name": "clock.svg",
+     "blob": "a42e0c643834b06878aa5abb4ce959d6",
+     "size": 249,
+     "type": "image/svg+xml"
+    },
+    "hourglass.svg": {
+     "name": "hourglass.svg",
+     "blob": "c2ff85ce6b85fa2c31b850781e982554",
+     "size": 274,
+     "type": "image/svg+xml"
+    },
+    "activity.svg": {
+     "name": "activity.svg",
+     "blob": "c9b20b3cb1e4554bc431a693756c89be",
+     "size": 247,
+     "type": "image/svg+xml"
+    },
+    "chart-bar.svg": {
+     "name": "chart-bar.svg",
+     "blob": "dcf3d7bb3a32659d84692c7231428904",
+     "size": 265,
+     "type": "image/svg+xml"
+    },
+    "chart-line.svg": {
+     "name": "chart-line.svg",
+     "blob": "ed1b8eabb471098d7758b3d050a23b2e",
+     "size": 252,
+     "type": "image/svg+xml"
+    },
+    "database.svg": {
+     "name": "database.svg",
+     "blob": "e7e7ccdcc53d17dd780603674e5294ff",
+     "size": 475,
+     "type": "image/svg+xml"
+    },
+    "server.svg": {
+     "name": "server.svg",
+     "blob": "31f0c769eb6341ee4c15d8bf99d225f3",
+     "size": 387,
+     "type": "image/svg+xml"
+    },
+    "cpu.svg": {
+     "name": "cpu.svg",
+     "blob": "6e05a2982e9df92eac99b6ab9d6a0d00",
+     "size": 305,
+     "type": "image/svg+xml"
+    },
+    "network.svg": {
+     "name": "network.svg",
+     "blob": "0a73025c9dd19d5aabfe1da50a6c77bc",
+     "size": 467,
+     "type": "image/svg+xml"
+    },
+    "branch.svg": {
+     "name": "branch.svg",
+     "blob": "6297e749178e804dd5e16457c332006c",
+     "size": 452,
+     "type": "image/svg+xml"
+    },
+    "zap.svg": {
+     "name": "zap.svg",
+     "blob": "7b3ecdb8a171618d9bacfb4dd641cd6c",
+     "size": 251,
+     "type": "image/svg+xml"
+    },
+    "spark.svg": {
+     "name": "spark.svg",
+     "blob": "f09a42171848c9ed7ab9f0192a7e7217",
+     "size": 282,
+     "type": "image/svg+xml"
+    },
+    "memory.svg": {
+     "name": "memory.svg",
+     "blob": "ca9de68f08ef700cde85f33494f433c0",
+     "size": 831,
+     "type": "image/svg+xml"
+    },
+    "layers.svg": {
+     "name": "layers.svg",
+     "blob": "418a280f67ba32db883674e712482349",
+     "size": 269,
+     "type": "image/svg+xml"
+    },
+    "bot.svg": {
+     "name": "bot.svg",
+     "blob": "803ba22e89c9a92b9d14d947ad85d677",
+     "size": 470,
+     "type": "image/svg+xml"
+    },
+    "user.svg": {
+     "name": "user.svg",
+     "blob": "55bd3df60f63d41015ac6e7039d59780",
+     "size": 307,
+     "type": "image/svg+xml"
+    },
+    "users.svg": {
+     "name": "users.svg",
+     "blob": "8402b1e7b619144673b2ecca3e2d7974",
+     "size": 385,
+     "type": "image/svg+xml"
+    },
+    "phone.svg": {
+     "name": "phone.svg",
+     "blob": "5eb865525d30c701260841b4cdcd43b6",
+     "size": 246,
+     "type": "image/svg+xml"
+    },
+    "location.svg": {
+     "name": "location.svg",
+     "blob": "61947fac91c427eec6c666a39e3680bc",
+     "size": 338,
+     "type": "image/svg+xml"
+    },
+    "mic.svg": {
+     "name": "mic.svg",
+     "blob": "ad1af62d3d1bb3012b3d542a491e8e0c",
+     "size": 265,
+     "type": "image/svg+xml"
+    },
+    "lock.svg": {
+     "name": "lock.svg",
+     "blob": "99c00f51854022462d8cf06aff93979b",
+     "size": 320,
+     "type": "image/svg+xml"
+    },
+    "unlock.svg": {
+     "name": "unlock.svg",
+     "blob": "1fddd2bddd1d9cbf68ad43e840678384",
+     "size": 320,
+     "type": "image/svg+xml"
+    },
+    "key.svg": {
+     "name": "key.svg",
+     "blob": "55bf71a63106c74ebc2133fac8e4cf5c",
+     "size": 261,
+     "type": "image/svg+xml"
+    },
+    "shield.svg": {
+     "name": "shield.svg",
+     "blob": "3f3ea3547bca02722db432a495bb2393",
+     "size": 248,
+     "type": "image/svg+xml"
+    },
+    "shield-check.svg": {
+     "name": "shield-check.svg",
+     "blob": "570ebdc54a81a4fea90634f7f4705b6a",
+     "size": 269,
+     "type": "image/svg+xml"
+    },
+    "vault.svg": {
+     "name": "vault.svg",
+     "blob": "37e68ab842fdbf5295cdcf83dec81f42",
+     "size": 335,
+     "type": "image/svg+xml"
+    },
+    "eye.svg": {
+     "name": "eye.svg",
+     "blob": "500c22893fd3bbbc7151a53b8c482ef1",
+     "size": 318,
+     "type": "image/svg+xml"
+    },
+    "eye-off.svg": {
+     "name": "eye-off.svg",
+     "blob": "95997d82ac85b3a0582973ca8fd64889",
+     "size": 328,
+     "type": "image/svg+xml"
+    },
+    "bell.svg": {
+     "name": "bell.svg",
+     "blob": "aa80b2d16ef09a267096144e9211a16e",
+     "size": 261,
+     "type": "image/svg+xml"
+    },
+    "info.svg": {
+     "name": "info.svg",
+     "blob": "7d7f7b4d5b44c2c03e3ce2be18bb2219",
+     "size": 317,
+     "type": "image/svg+xml"
+    },
+    "warning.svg": {
+     "name": "warning.svg",
+     "blob": "76c84f46a37435c2f27002f58c885121",
+     "size": 321,
+     "type": "image/svg+xml"
+    },
+    "error.svg": {
+     "name": "error.svg",
+     "blob": "d60a0afca0a2cfe593cf63f7f686ac0c",
+     "size": 256,
+     "type": "image/svg+xml"
+    },
+    "success.svg": {
+     "name": "success.svg",
+     "blob": "4b0b5dced0452ea177b0bbd58a932b05",
+     "size": 258,
+     "type": "image/svg+xml"
+    },
+    "help.svg": {
+     "name": "help.svg",
+     "blob": "f40cded1d4ee40bfc2a02273be897c9d",
+     "size": 326,
+     "type": "image/svg+xml"
+    },
+    "dot.svg": {
+     "name": "dot.svg",
+     "blob": "b31aa9c638e7626c79bf58f8d8544185",
+     "size": 275,
+     "type": "image/svg+xml"
+    },
+    "loader.svg": {
+     "name": "loader.svg",
+     "blob": "1ac17ca7c407fb8328351b8d3a5edcfe",
+     "size": 773,
+     "type": "image/svg+xml"
+    },
+    "play.svg": {
+     "name": "play.svg",
+     "blob": "006b0639b88ecf4720124c223292c9ef",
+     "size": 240,
+     "type": "image/svg+xml"
+    },
+    "pause.svg": {
+     "name": "pause.svg",
+     "blob": "ea3a6e96fb7dc07c5adeb889457bb487",
+     "size": 251,
+     "type": "image/svg+xml"
+    },
+    "stop.svg": {
+     "name": "stop.svg",
+     "blob": "64353c170448011d8c2a21120b603a14",
+     "size": 238,
+     "type": "image/svg+xml"
+    },
+    "sun.svg": {
+     "name": "sun.svg",
+     "blob": "ea6abc7c9af76c8ffcd1eaa1134d85fa",
+     "size": 393,
+     "type": "image/svg+xml"
+    },
+    "contrast.svg": {
+     "name": "contrast.svg",
+     "blob": "5543ef9e4630f5cf2eeff38237fe590d",
+     "size": 305,
+     "type": "image/svg+xml"
+    },
+    "camera.svg": {
+     "name": "camera.svg",
+     "blob": "b23480f7c2037fa39c35859dec20ea3c",
+     "size": 317,
+     "type": "image/svg+xml"
+    },
+    "video.svg": {
+     "name": "video.svg",
+     "blob": "bda885f6bbd0651ad75cc51c79ac6586",
+     "size": 257,
+     "type": "image/svg+xml"
+    },
+    "music.svg": {
+     "name": "music.svg",
+     "blob": "ba173845640406cef70771cbd359ba8d",
+     "size": 383,
+     "type": "image/svg+xml"
+    },
+    "volume.svg": {
+     "name": "volume.svg",
+     "blob": "2b6612f61ed009234fa6c828fca72938",
+     "size": 259,
+     "type": "image/svg+xml"
+    },
+    "print.svg": {
+     "name": "print.svg",
+     "blob": "a72d00e21515d03c10d1de74a4d50333",
+     "size": 266,
+     "type": "image/svg+xml"
+    },
+    "zoom-in.svg": {
+     "name": "zoom-in.svg",
+     "blob": "a363f9c03f9f4ce246f44fb667bb5893",
+     "size": 268,
+     "type": "image/svg+xml"
+    },
+    "zoom-out.svg": {
+     "name": "zoom-out.svg",
+     "blob": "8f211d619899d131a5f7611b84634eb5",
+     "size": 258,
+     "type": "image/svg+xml"
+    },
+    "cart.svg": {
+     "name": "cart.svg",
+     "blob": "b169e7f6a3494eda2d9bb7d5da5c0f4f",
+     "size": 391,
+     "type": "image/svg+xml"
+    },
+    "credit-card.svg": {
+     "name": "credit-card.svg",
+     "blob": "f9d48fb903c2b80766cfb49de52cdc52",
+     "size": 253,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Tobias",
+  "at": "2026-11-26T22:08:00Z",
+  "via": "Claude Cowork",
+  "note": "294-icon set (17 groups, including Reactions), reaction chips in Chat, composer as a fixed three-cell grid with square icon buttons."
+ }
+}
