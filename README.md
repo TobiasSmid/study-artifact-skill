@@ -64,3 +64,12 @@ tools.
 `README.md` has the rules and `components/<Name>/README.md` the markup of each part. To change the look of
 every future study page, change it here and push; everyone who installed the plugin gets it at their next sync.
 Pages that are already published keep the copy they were built with.
+
+## Credits and license
+
+MIT, see [LICENSE](LICENSE).
+
+The fonts in `skills/study-artifact/assets/selective-v2/fonts/` are Instrument Sans and Geist Mono, under the
+SIL Open Font License (the license texts sit next to them). Study pages load the same fonts from Google Fonts.
+Lecture material you turn into a page stays yours or your course's; this repository contains none of it apart
+from the worked example, which is written in its own words and includes no slide images.

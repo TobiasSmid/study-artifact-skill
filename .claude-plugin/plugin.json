@@ -8,5 +8,16 @@
   },
   "homepage": "https://github.com/TobiasSmid/study-artifact-skill",
   "repository": "https://github.com/TobiasSmid/study-artifact-skill",
-  "keywords": ["study", "education", "lecture", "slides", "quiz", "flashcards", "interactive", "artifact", "selective"]
+  "license": "MIT",
+  "keywords": [
+    "study",
+    "education",
+    "lecture",
+    "slides",
+    "quiz",
+    "flashcards",
+    "interactive",
+    "artifact",
+    "selective"
+  ]
 }
