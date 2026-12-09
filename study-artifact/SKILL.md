@@ -5,7 +5,7 @@ description: Turn a lecture, handout, slide deck or whole topic into one interac
 
 # Study artifact
 
-Build one published web page per lecture (or per topic) that a student works through from top to bottom and that replaces re-reading the slides. It is built in **Selective V2**, the user's own design system, which ships inside this skill at `assets/selective-v2/`. The worked example is `references/example-turing-machines.html` (Automata, Lecture 9). Open it before your first build: it sets the quality bar and shows every component and widget in use.
+Build one published web page per lecture (or per topic) that a student works through from top to bottom and that replaces re-reading the slides. It is built in **Selective V2**, the user's own design system, which ships inside this skill at `assets/selective-v2/` (rules, tokens, CSS, component READMEs, `icons.json`). The worked example is `references/example-turing-machines.html` (Automata, Lecture 9). Open it before your first build: it sets the quality bar and shows every component and widget in use.
 
 ## What the learner wants (non-negotiable)
 

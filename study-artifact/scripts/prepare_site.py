@@ -10,7 +10,8 @@ scrollbars.js. Prints the icons it kept and any icon name the page uses that doe
 """
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-DS = os.path.join(HERE, "..", "assets", "selective-v2")
+# packaged skill: assets/selective-v2 next to scripts/; in the repo: the top-level selective-v2/ folder
+DS = next(p for p in (os.path.join(HERE, "..", "assets", "selective-v2"), os.path.join(HERE, "..", "..", "selective-v2")) if os.path.isdir(p))
 
 def main(site):
     page = open(os.path.join(site, "index.html"), encoding="utf-8").read()
