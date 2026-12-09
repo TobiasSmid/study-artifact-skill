@@ -5,7 +5,7 @@ description: Turn a lecture, handout, slide deck or whole topic into one interac
 
 # Study artifact
 
-Build one published web page per lecture (or per topic) that a student works through from top to bottom and that replaces re-reading the slides. It is built in **Selective V2**, the user's own design system, which ships inside this skill at `assets/selective-v2/` (rules, tokens, CSS, component READMEs, `icons.json`). The worked example is `references/example-turing-machines.html` (Automata, Lecture 9). Open it before your first build: it sets the quality bar and shows every component and widget in use.
+Build one published web page per lecture (or per topic) that a student works through from top to bottom and that replaces re-reading the slides. It is built in **Selective V2**, the user's own design system, which ships complete inside this skill at `assets/selective-v2/` (rules, tokens, CSS, component READMEs and previews, icons, fonts). The worked example is `references/example-turing-machines.html` (Automata, Lecture 9). Open it before your first build: it sets the quality bar and shows every component and widget in use.
 
 ## What the learner wants (non-negotiable)
 
@@ -47,7 +47,7 @@ Read `assets/selective-v2/README.md` once (the rules), then `components/<Name>/R
 - **Type and data:** Instrument Sans for everything, Geist Mono (`sel-num`, or the page's `.m` / `.mw` / `.formula`) for numbers, codes, formulas, configurations. Labels are sentence case and never smaller than 14px.
 - **Diagrams and widgets** follow the chart rules: 1px lines in `ink-muted` or `ink`, text in Geist Mono or Instrument Sans at 13.5–14px, the active thing in `accent` with an `accent-tint` fill, no shadows. Draw SVG at a fixed viewBox inside `.scroll` with a `min-width`, so a phone scrolls it sideways rather than shrinking the text.
 - **Colours are tokens only** (`--paper`, `--ink`, `--ink-muted`, `--line`, `--line-strong`, `--accent`, `--accent-tint`, `--paper-sunken`, `--hover`, `--danger`, `--warning`, `--data-1…12`). Never write a hex value. Light and dark both come from the tokens; the template's first script follows the viewer's theme.
-- **Fonts** load from Google Fonts (Instrument Sans 400/700, Geist Mono 400); `prepare_site.py` strips the local `@font-face` rules so nothing 404s. The `.woff` files in `assets/selective-v2/fonts/` are for other uses.
+- **Fonts** load from Google Fonts (Instrument Sans 400/700, Geist Mono 400); `prepare_site.py` strips the local `@font-face` rules so nothing 404s. The `.woff` files in `assets/selective-v2/fonts/` are for other uses. The icon SVGs in `assets/selective-v2/assets/Icons/` are for places that can't use the CSS masks.
 - **Not the Selective logo.** A study page is not the Selective product, so it is named in `display` type with the `sel-stop`, and the sidebar top shows the topic and course in text.
 - **Hidden means hidden.** The template sets `[hidden]{display:none!important}` because several system classes set `display`; keep it, or answers show before they are asked for.
 

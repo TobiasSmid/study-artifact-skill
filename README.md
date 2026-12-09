@@ -1,36 +1,66 @@
-# study-artifact
+# Study Artifact
 
-A Claude skill that turns a lecture, handout or topic into one interactive study page: every slide covered, predict-first exercises, simulators, checks with explanations, exam-style questions with hints, flashcards and a final quiz. Pages are built in **Selective V2**, which lives in this repo.
-
-## Layout
-
-```
-selective-v2/                   the Selective V2 design system, complete
-  README.md                     the rules
-  tokens.css, tokens.json       colours, type, spacing (light and dark)
-  components/                   bundle.css, bundle.js (React), scrollbars.js, one README + preview per component
-  layout.css                    shell, page, grids, phone bar and menu
-  icons.json, assets/Icons/     321 icons (SVGs generated from bundle.css)
-  fonts/                        Instrument Sans, Geist Mono (OFL)
-  colors.json, design-system.json
-study-artifact/                 the skill
-  SKILL.md                      instructions Claude follows
-  assets/template.html          the page shell: Selective V2 layout, core components, sample data
-  scripts/
-    render_slides.py            PDF or PPTX -> text, page renders, contact sheets, web slides
-    prepare_site.py             copies Selective V2 into a page's ds/ folder, trimmed to the icons it uses
-    check_page.py               headless check: console errors, 390px overflow, early-visible answers, screenshots
-  references/
-    example-turing-machines.html  worked example (2IRR90 Automata, lecture 9)
-tools/package.sh                builds dist/study-artifact.skill: the skill plus the parts of selective-v2/ a page needs
-```
+A Claude plugin that turns a lecture, a handout or a set of slides into one interactive study page that you
+work through instead of re-reading the slides. Every slide is covered; each idea comes with a predict-first
+question or a working simulator, a check with explanations, and the original slides one click away. It ends
+with exam-style questions (hints you open one at a time, then a model answer), flashcards and a final quiz.
+Pages are built in the **Selective V2** design system, which lives in this repository.
 
 ## Install
 
-Run `tools/package.sh`, then add `dist/study-artifact.skill` as a skill in Claude. Ask for something like "make a study page for handout 10".
+In the Claude app or on claude.ai:
 
-## Updating Selective V2
+1. Open **Customize > Plugins**.
+2. Choose **Add > Add marketplace** and enter `TobiasSmid/study-artifact-skill`.
+3. Add the **Study Artifact** plugin that now appears.
+4. Turn on **Sync automatically** for this marketplace. You then get every update by yourself. Without it,
+   use **Check for updates** now and then.
 
-The design system's source is the "Selective V2" design-system artifact. When it changes, replace `selective-v2/` with its `project/` files, regenerate the icon SVGs if the icon set changed, and repackage.
+In Claude Code (2.1.275 or later):
 
-The packaged skill carries the rules, tokens, `bundle.css`, `layout.css`, the scrollbar script, `icons.json` and every component README (claude.ai keeps skills under 200 files). The icon SVGs, previews, fonts and the React bundle stay in `selective-v2/` here.
+```
+/plugin install study-artifact --marketplace TobiasSmid/study-artifact-skill
+```
+
+The plugin has no version number: every change that is pushed to this repository is a new version.
+
+## Using it
+
+Ask Claude for a study page, for example:
+
+- "Make a study page for handout 9 of automata."
+- "Turn the attached slides into an interactive study page."
+- `/study-artifact:study-artifact lecture 4, from my Drive`
+
+Claude finds the material (attached files, connected apps such as Google Drive, or a folder on your computer),
+reads every slide, checks every machine, formula and worked example in code before it goes on the page, and
+publishes the page as an artifact. If the lecture material itself contains a mistake, the page turns it into a
+"bug hunt" exercise instead of silently fixing it, and Claude tells you about it.
+
+Your answers, attempts and progress are saved in your browser only.
+
+## What is in the plugin
+
+| Path | What it is |
+|---|---|
+| `skills/study-artifact/SKILL.md` | The instructions Claude follows: finding and reading the material, planning sections, building the page in Selective V2, verifying the content, checking and publishing. |
+| `skills/study-artifact/assets/template.html` | The page shell: sidebar of sections, phone bar and menu, predict gates, checks, open questions, flashcards, final quiz and progress, with sample data. |
+| `skills/study-artifact/assets/selective-v2/` | The complete Selective V2 design system: rules (`README.md`), tokens for light and dark, `components/` (CSS, React bundle, scrollbar script, a README and preview per component), `layout.css`, 321 icons (`icons.json` and SVGs), fonts. |
+| `skills/study-artifact/scripts/render_slides.py` | Turns a PDF or PowerPoint into text, page renders for Claude to look at, contact sheets and web images for the page. |
+| `skills/study-artifact/scripts/prepare_site.py` | Copies Selective V2 into a page's folder, trimmed to the icons the page uses. |
+| `skills/study-artifact/scripts/check_page.py` | A headless browser check: console errors, sideways scroll on a phone, answers visible before they are asked for, and screenshots in light, dark and phone. |
+| `skills/study-artifact/references/example-turing-machines.html` | The worked example (Automata, lecture 9: Turing machines), the quality bar for every page. |
+
+## Requirements
+
+The plugin needs a Claude session that can run code: Python 3 with Pillow, `pdftotext` and `pdftoppm`
+(poppler), and Playwright with Chromium for the page check. LibreOffice is needed only for PowerPoint files.
+Claude's cloud workspace has all of these. Pages are published as artifacts, so the session needs the artifact
+tools.
+
+## Selective V2
+
+`skills/study-artifact/assets/selective-v2/` is the source of the design system for this plugin. Its own
+`README.md` has the rules and `components/<Name>/README.md` the markup of each part. To change the look of
+every future study page, change it here and push; everyone who installed the plugin gets it at their next sync.
+Pages that are already published keep the copy they were built with.

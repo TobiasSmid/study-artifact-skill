@@ -1,0 +1,15 @@
+{
+  "name": "study-artifact-skill",
+  "description": "The Study Artifact plugin: interactive study pages from lectures and handouts, in the Selective V2 design system.",
+  "owner": {
+    "name": "TobiasSmid",
+    "url": "https://github.com/TobiasSmid"
+  },
+  "plugins": [
+    {
+      "name": "study-artifact",
+      "source": "./",
+      "description": "Interactive study pages from lectures, handouts and slides: every slide covered, predict-first exercises, simulators, checks, exam-style questions with hints, flashcards and a final quiz, built in the Selective V2 design system."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "study-artifact",
+  "displayName": "Study Artifact",
+  "description": "Interactive study pages from lectures, handouts and slides: every slide covered, predict-first exercises, simulators, checks, exam-style questions with hints, flashcards and a final quiz, built in the Selective V2 design system.",
+  "author": {
+    "name": "TobiasSmid",
+    "url": "https://github.com/TobiasSmid"
+  },
+  "homepage": "https://github.com/TobiasSmid/study-artifact-skill",
+  "repository": "https://github.com/TobiasSmid/study-artifact-skill",
+  "keywords": ["study", "education", "lecture", "slides", "quiz", "flashcards", "interactive", "artifact", "selective"]
+}
