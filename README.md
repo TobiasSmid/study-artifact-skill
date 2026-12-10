@@ -34,6 +34,14 @@ Ask Claude for a study page, for example:
 - "Turn the attached slides into an interactive study page."
 - `/study-artifact:study-artifact lecture 4, from my Drive`
 
+Claude first asks how deep the page should go:
+
+- **High:** the full page. Every concept with a narrated walkthrough, one you do yourself, traps and checks.
+- **Medium:** about half as long. Walkthroughs and exercises for the main methods only.
+- **Low:** a quick revision page you can read in one sitting. Definitions, the most important methods worked once, the traps that cost marks.
+
+Every depth covers all definitions and methods and ends with the full overview. Say it in your request ("a quick page for…") and Claude won't ask.
+
 Claude finds the material (attached files, connected apps such as Google Drive, or a folder on your computer),
 reads every slide, checks every machine, formula and worked example in code before it goes on the page, and
 publishes the page as an artifact. If the lecture material itself contains a mistake, the page turns it into a

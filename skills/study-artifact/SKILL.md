@@ -18,6 +18,31 @@ Build one published web page per lecture (or per topic) that **teaches** the mat
 - **An overview at the end.** A short summary, the concepts with their one-line gist, every definition, every method as numbered steps, and every trap. This is what they reread the night before the exam.
 - **The original slides are one click away** in every section that covers slides.
 
+## Depth: ask first
+
+Every page is built at one of three depths. **Before anything else, ask which one** with AskUserQuestion (one question, the three options below, High first), unless the request already says it ("quick", "short", "just the essentials" → Low; "in depth", "everything", "thorough" → High) or the user has a standing preference. If nobody can answer (a scheduled or unattended run), use High and say so in the report. Put the choice in `STUDY.depth` ("high", "medium" or "low"); the page shows it in the At a glance border.
+
+Depth changes how much each concept is taught, never what is covered: at every depth each definition, method and examinable claim from the source is on the page, the Overview is complete, and every example is verified.
+
+| | High (the full page) | Medium | Low (quick revision) |
+|---|---|---|---|
+| For | learning it properly, first time or before the exam | revising something half-known | a fast refresh, the night before |
+| Why you need it | 2–4 sentences | 1–2 sentences | one sentence, merged with the idea |
+| The idea | 1–2 sentences, analogy if good | 1–2 sentences | one sentence |
+| Definition frames | every term and method, symbols explained | same | same, symbol list only where notation is new |
+| Watch it | every concept with a procedure or worked example, 3–8 steps | methods only, 3–5 steps | the 1–3 most important methods, 2–4 steps |
+| Your turn | every method, 3–6 steps | the 2–3 main methods, 2–4 steps | one, for the single most important method |
+| Traps | 2–4 per concept | 1–3 per concept | the 1–2 that cost marks, per concept |
+| Checks | 1–2 per concept | 1 per concept | 1 per concept |
+| Topic widgets | where a concept has a mechanism | only where it is central | none, unless the topic is the mechanism |
+| Extra | folded side material | folded, short | left out (list it in the Overview's summary if examinable) |
+| Exam practice | 3–5 questions | 2–3 | 1–2 |
+| Flashcards | 15–25 | 10–15 | 8–12 |
+| Final quiz | 12–16 | 8–10 | 6–8 |
+| Rough length | 15–30 minutes per concept to work through | about half of High | about a fifth of High: readable in one sitting |
+
+The section anatomy and its order stay the same at every depth; lower depths leave parts out or make them shorter.
+
 ## Page structure
 
 One reading column, top to bottom:
@@ -57,25 +82,26 @@ Kind chip in the section head: **Concept** (`--data-4`) for ideas and definition
 
 ## Workflow
 
-1. **Find the source.** Attached files first, then connected apps (Google Drive: search the course code or "handout"/"lecture" + number), then the user's computer through the device bridge. If several files match, take the most specific one, and say which you used.
-2. **Extract and look.** Run `python3 scripts/render_slides.py SOURCE OUTDIR --skip <pages>`. Read `text.txt`, then **look at every page** (the contact sheets `sheet-*.png`, and the full renders of any page with a diagram, formula, code or table). Text extraction drops symbols such as □, arrows and subscripts, and never contains diagrams. Zoom into diagrams (crop the PNG) before transcribing anything from them.
+1. **Ask the depth** (see Depth: ask first) unless the request already settles it.
+2. **Find the source.** Attached files first, then connected apps (Google Drive: search the course code or "handout"/"lecture" + number), then the user's computer through the device bridge. If several files match, take the most specific one, and say which you used.
+3. **Extract and look.** Run `python3 scripts/render_slides.py SOURCE OUTDIR --skip <pages>`. Read `text.txt`, then **look at every page** (the contact sheets `sheet-*.png`, and the full renders of any page with a diagram, formula, code or table). Text extraction drops symbols such as □, arrows and subscripts, and never contains diagrams. Zoom into diagrams (crop the PNG) before transcribing anything from them.
    - In `--skip`, put the title page and any slide showing a **photograph of a real person**. Those images aren't embedded; rebuild their content as text and give the section a `data-note`.
-3. **Plan the teaching, not the slides.** List the concepts (usually 4–10), the order that teaches them, and for each: why it's needed, the idea in one sentence (`data-gist`), its definitions, the worked example for Watch it, the different example for Your turn, its traps, and the slides it covers (`data-pages`). Write `STUDY.intro`, `STUDY.overview.summary` and `STUDY.recipes` from this plan. If printed slide numbers differ from PDF pages, set `window.SLIDE_NO`.
-4. **Build from `assets/template.html`.** Copy it to `site/index.html` and the slide WebPs to `site/slides/`. Keep the template's `<style>` and CORE JS blocks unchanged; replace the sample sections and the sample `window.STUDY` data; add topic CSS (tokens only) and a topic script if there are widgets. Then run `python3 scripts/prepare_site.py site`, which writes `site/ds/` (tokens, bundle trimmed to the icons the page uses, layout, scrollbars). Run it again whenever you add an icon.
-5. **Verify the content like an examiner.**
+4. **Plan the teaching, not the slides.** At the chosen depth, list the concepts (usually 4–10), the order that teaches them, and for each: why it's needed, the idea in one sentence (`data-gist`), its definitions, the worked example for Watch it, the different example for Your turn, its traps, and the slides it covers (`data-pages`). Write `STUDY.intro`, `STUDY.overview.summary` and `STUDY.recipes` from this plan. If printed slide numbers differ from PDF pages, set `window.SLIDE_NO`.
+5. **Build from `assets/template.html`.** Copy it to `site/index.html` and the slide WebPs to `site/slides/`. Keep the template's `<style>` and CORE JS blocks unchanged; replace the sample sections and the sample `window.STUDY` data; add topic CSS (tokens only) and a topic script if there are widgets. Then run `python3 scripts/prepare_site.py site`, which writes `site/ds/` (tokens, bundle trimmed to the icons the page uses, layout, scrollbars). Run it again whenever you add an icon.
+6. **Verify the content like an examiner.**
    - Every walkthrough and every Your-turn exercise is checked: run the code, evaluate the formula, replay the trace. Generate the states and answers with code where possible rather than by hand.
    - Any algorithm, machine or formula on the page gets implemented (one engine that also drives the widgets). Replay the slides' own examples and compare step for step; brute-force or property-test against the intended specification (all inputs up to some size, edge cases).
    - Check every MCQ answer, every `accept` list (does each accepted form really mean the same?) and every model answer.
    - **Lecture slides can be wrong.** If the slide's own material fails a check, don't silently fix it: put it in the section as a "Bug hunt" gate (the learner runs the failing case, the reveal explains the cause and a verified fix), and tell the user in your final message.
-6. **Check the page.** Run `python3 scripts/check_page.py site shots`. Fix console errors, any warning about answers visible before a click, and sideways scroll at 390px. Look at the screenshots **once** (desktop, phone, dark), and read one section top to bottom as the student would: does each part follow from the one before? Fix what's broken and move on.
-7. **Publish** with the artifact server's `publish_files`: `index.html`, everything in `ds/`, and every `slides/pNN.webp` the page references, with a title like "<Topic> Study" and icon `book`. Look at every image you send first (the contact sheets suffice). To rebuild an existing study page, republish to the same artifact with `mode: "patch"` and `remove` for files it no longer uses.
-8. **Report:** one line on the page, any errors found in the source material, and one natural next step. The publish card carries the link.
+7. **Check the page.** Run `python3 scripts/check_page.py site shots`. Fix console errors, any warning about answers visible before a click, and sideways scroll at 390px. Look at the screenshots **once** (desktop, phone, dark), and read one section top to bottom as the student would: does each part follow from the one before? Fix what's broken and move on.
+8. **Publish** with the artifact server's `publish_files`: `index.html`, everything in `ds/`, and every `slides/pNN.webp` the page references, with a title like "<Topic> Study" and icon `book`. Look at every image you send first (the contact sheets suffice). To rebuild an existing study page, republish to the same artifact with `mode: "patch"` and `remove` for files it no longer uses.
+9. **Report:** one line on the page and its depth, any errors found in the source material, and one natural next step. The publish card carries the link.
 
 ## Component reference (rendered by CORE JS from `window.STUDY`)
 
 | Part | Markup | Data |
 |---|---|---|
-| At a glance | `<div id="introbox">` in `section#start` | `intro = {question, text, goals:[…]}`; concepts come from each section's `data-gist` |
+| At a glance | `<div id="introbox">` in `section#start` | `intro = {question, text, goals:[…]}`, `depth = "high" \| "medium" \| "low"`; concepts come from each section's `data-gist` |
 | Section | `<section class="sec" id data-title data-gist data-pages>` + `.sec-head` (h2, kind chip) | `data-title` is the short sidebar name |
 | Why / idea | `<div class="part"><h3>Why you need it</h3><p>…</p></div>`, `<p class="idea">` for the idea | |
 | Definition | `<section class="sel-frame def" data-term="Term">` with `.def-statement`, optional `.def-list`, `pre.code`, `sel-facts` | collected into the Overview automatically |

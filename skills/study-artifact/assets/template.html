@@ -244,6 +244,7 @@ window.SLIDE_NO=p=>p;
 /* SAMPLE DATA (provable programming): replace all of it. Strings may hold HTML; walkthrough and exercise states are
    the code at that moment, with <mark> around what the step is about. Escape < and & inside code as &lt; and &amp;. */
 window.STUDY={
+ depth:"high",  /* "high" | "medium" | "low": the depth the user chose (SKILL.md, Depth) */
  intro:{
   question:"How do you design a loop so that you can prove it does what it should?",
   text:"Every technique this week starts from the postcondition, the condition that must hold after the loop, and turns it into an invariant and a guard.",
@@ -470,7 +471,8 @@ if(qb&&D.final){let ids=[],k=0,score=0,wrong=[];
 const concepts=[...document.querySelectorAll("section.sec[data-gist]")];
 const conceptRows=()=>`<ul class="sel-rows">${concepts.map(s=>{const k=s.querySelector(".sec-head .sel-data");return `<li><i class="sel-dot sel-dot-ink"></i><div class="sel-row-text"><span><a href="#${s.id}"><b>${s.querySelector(".sec-head h2").textContent}</b></a></span><span class="small">${s.dataset.gist}</span></div>${k?`<span class="sel-data sel-muted">${k.textContent.trim()}</span>`:""}</li>`}).join("")}</ul>`;
 {const ib=document.getElementById("introbox"),I=D.intro||{};
- if(ib)ib.innerHTML=`<section class="sel-frame">${frame("What this lecture answers","",`<p class="intro-q">${I.question||""}</p>${I.text?`<p>${I.text}</p>`:""}`)}</section>
+ const DEP={high:["High depth","good"],medium:["Medium depth","warn"],low:["Low depth","muted"]}[D.depth]||null;
+ if(ib)ib.innerHTML=`<section class="sel-frame">${frame("What this lecture answers",DEP?`<span class="sel-data">${data(DEP[1],DEP[0],DEP[1]==="muted")}</span>`:"",`<p class="intro-q">${I.question||""}</p>${I.text?`<p>${I.text}</p>`:""}`)}</section>
   <section class="sel-frame">${frame("The concepts",`<span class="sel-data"><span class="sel-num">${concepts.length}</span> in this order</span>`,conceptRows())}</section>
   ${(I.goals||[]).length?`<section class="sel-frame">${frame("After this you can","",`<ul class="sel-rows">${I.goals.map(g=>`<li><i class="sel-dot sel-dot-ring sel-dot-muted"></i><div class="sel-row-text"><span>${g}</span></div></li>`).join("")}</ul>`)}</section>`:""}`;
  const gl=document.getElementById("goals");if(gl&&I.goals)gl.innerHTML=I.goals.map((g,i)=>`<label class="sel-check"><input type="checkbox" data-g="g${i+1}"><i class="sel-box"></i><span>${g}</span></label>`).join("")}
