@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TOPIC Study</title>
-<meta name="claude:search" content="REPLACE: 2-4 sentences: an interactive study page for LECTURE/TOPIC in COURSE, built in the Selective V2 design system; what the learner does (checks, simulators, hints, flashcards, quiz); paper-toned frames with titles in their borders, emerald dots, section sidebar, light and dark; also known as a study guide or revision page.">
+<meta name="claude:search" content="REPLACE: 2-4 sentences: an interactive study page for LECTURE/TOPIC in COURSE, built in the Selective V2 design system; what the learner does (narrated walkthroughs, step-by-step exercises, definitions, checks, hints, flashcards, quiz, an overview at the end); paper-toned frames with titles in their borders, emerald dots, section sidebar, light and dark; also known as a study guide or revision page.">
 <script>{const r=document.documentElement;const set=()=>{if(!r.dataset.themeFixed){r.setAttribute("data-theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}};if(r.getAttribute("data-theme"))r.dataset.themeFixed="1";else{set();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",set)}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +14,15 @@
 <link rel="stylesheet" href="ds/layout.css">
 <style>
 /* Selective V2 study page. Everything uses the system's tokens and classes (ds/ is written by scripts/prepare_site.py).
-   This block only adds the study parts the system has no component for: sections, answer rows, flashcard face, slides strip.
-   Topic widgets (tapes, state diagrams, encoders...) add their CSS below, from tokens only. See references/example-turing-machines.html. */
+   This block only adds the study parts the system has no component for: one reading column, section parts,
+   walkthroughs, step exercises, definitions, answer rows, flashcard face, slides strip.
+   Topic widgets (tapes, state diagrams, tracers...) add their CSS below, from tokens only. */
 [hidden]{display:none!important}
 html{scroll-padding-top:72px}
 body.sel{overflow-x:clip}
 .sel-page{max-width:calc(var(--shell-max) + 96px)}
+/* one reading column: every section, part and frame shares one width */
+.sel-page>*{max-width:860px}
 .sel-page-head h1{margin:0}
 .side-top{display:flex;flex-direction:column;gap:2px;margin:0 0 28px 12px}
 .side-top b{font:var(--text-label)}
@@ -88,6 +91,33 @@ body.sel{overflow-x:clip}
 .card-face .t{font:var(--text-title);letter-spacing:-.02em}
 .card-face .b{font:var(--text-body);font-size:18px;line-height:28px;max-width:46ch}
 .pbar-btn{display:flex}
+/* section parts */
+.part{display:flex;flex-direction:column;gap:12px;max-width:var(--measure)}
+.part h3{margin:0;font:var(--text-heading);letter-spacing:-.01em}
+.part p{margin:0}
+.part ul,.part ol{margin:0;padding-left:22px}
+.part li{margin:4px 0}
+.idea{font-size:20px;line-height:30px}
+.intro-q{margin:0;font:var(--text-title);letter-spacing:-.02em}
+.def-statement{margin:0;font-size:18px;line-height:28px}
+.def-list{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:6px}
+/* the system resets list markers; numbered steps and conditions need them back */
+.sel .def-list,.sel .wall,.sel .part ol,.sel .prose ol{list-style:decimal}
+.sel .part ul,.sel .prose ul,.sel .reveal ul{list-style:disc}
+.sel .def-list,.sel .wall,.sel .part ol,.sel .part ul,.sel .prose ol,.sel .prose ul,.sel .reveal ul{padding-left:28px}
+.sel .def-list li,.sel .wall li{padding-left:4px}
+/* code and worked states */
+pre.code{margin:0;padding:16px;background:var(--paper-sunken);font:var(--text-code);font-size:15px;line-height:24px;letter-spacing:-.02em;overflow-x:auto;white-space:pre}
+pre.code mark{background:var(--accent-tint);color:inherit;padding:1px 2px}
+.wstep{display:flex;flex-direction:column;gap:8px}
+.wsay{margin:0;font-weight:700}
+.wwhy{margin:0}
+.wall{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+.wall p{margin:2px 0 0}
+.tdone{display:flex;flex-direction:column}
+.tdone li{min-height:0;padding-block:8px}
+.ov-def{display:flex;flex-direction:column;gap:4px}
+.ov-def p{margin:0}
 @media (max-width:1023.98px){.sel-pbar~.sel-page .sel-page-head{display:none}.sel-shell[data-menu]>.sel-side>.side-top{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -102,82 +132,106 @@ body.sel{overflow-x:clip}
     <div class="side-top"><b>TOPIC</b><span>COURSE, lecture N</span></div>
     <div id="navlinks" style="display:contents"></div>
     <div class="sel-side-fill"></div>
-    <div class="side-prog" id="meter"><div class="row"><span class="sel-meter" style="--n:10;--k:0" role="img" aria-label="0 checks answered"><i></i></span><span class="sel-num">0/0</span></div><span class="sel-small">Checks answered. Saved in this browser.</span></div>
+    <div class="side-prog" id="meter"><div class="row"><span class="sel-meter" style="--n:10;--k:0" role="img" aria-label="Nothing done yet"><i></i></span><span class="sel-num">0/0</span></div><span class="sel-small">Done. Saved in this browser.</span></div>
   </nav>
   <main class="sel-page">
     <!-- Page title alone: no subtitle line under it (Selective V2 rule). -->
     <header class="sel-page-head"><div><h1>TOPIC<span class="sel-stop">.</span></h1></div></header>
 
-    <!-- Overview: the live picture of the topic's core mechanism, beside the lecture's facts. -->
-    <div class="sel-grid sel-grid-main" style="margin-top:0">
-      <section class="sel-frame">
-        <header class="sel-frame-top"><div class="sel-frame-title"><h2>LIVE MECHANISM TITLE</h2></div><div class="sel-frame-data"><span class="sel-data"><i class="sel-dot sel-dot-muted sel-dot-ring"></i>Running</span></div></header>
-        <div class="sel-frame-body" id="hero"><!-- built by the topic script --></div>
-      </section>
-      <section class="sel-frame">
-        <header class="sel-frame-top"><div class="sel-frame-title"><h2>Lecture N</h2></div></header>
-        <div class="sel-frame-body"><dl class="sel-facts">
-          <div><dt>Course</dt><dd class="sel-num">CODE</dd></div>
-          <div><dt>Lecturer</dt><dd>NAME</dd></div>
-          <div><dt>Date</dt><dd class="sel-num">D Mon YYYY</dd></div>
-          <div><dt>Slides</dt><dd class="sel-num">NN</dd></div>
-          <div><dt>Checks</dt><dd class="sel-num" id="f-mcq">0</dd></div>
-          <div><dt>Exam questions</dt><dd class="sel-num">N</dd></div>
-        </dl></div>
-      </section>
-    </div>
-
-<!-- One <section class="sec"> per concept. data-title = short sidebar name; data-pages = PDF pages of its slides (adds
-     "Show original slides" and a slides frame); data-note = text shown instead when slides can't be shown.
-     Mode is a category dot + word in the head: Try first (data-1), Read first (data-4), Hands-on / Your turn / Review / Test (data-5). -->
-<section class="sec" id="concept-1" data-title="Short name" data-pages="2,3">
-  <div class="sec-head"><h2>Heading that names the idea</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-1)"></i>Try first</span></div>
-  <!-- Predict gate: a frame, question first, optional textarea (saved), reveal button in the foot. Core JS wires it. -->
-  <section class="sel-frame gate"><header class="sel-frame-top"><div class="sel-frame-title"><h3>Predict first</h3></div><div class="sel-frame-data"><span class="sel-data gst"></span></div></header><div class="sel-frame-body"><p class="q">QUESTION THE LEARNER CAN WORK OUT BEFORE READING?</p><div class="sel-field sel-field-wide"><label>Your guess</label><textarea class="sel-input" rows="2"></textarea></div><div class="reveal ga" hidden><div class="sel-group">Answer</div><p>ANSWER AND WHY.</p></div></div><footer class="sel-frame-foot"><button class="sel-btn sel-btn-good sel-btn-sm gbtn" type="button">Show answer</button></footer></section>
-  <!-- Text beside its widget: sel-grid with sel-col-6 / 7+5. Prose stays within the measure. -->
-  <div class="sel-grid">
-    <div class="prose sel-col-6"><p>EXPLANATION IN YOUR OWN WORDS. Every fact on the slides appears somewhere on the page.</p></div>
-    <section class="sel-frame sel-col-6">
-      <header class="sel-frame-top"><div class="sel-frame-title"><h3>WIDGET NAME</h3></div><div class="sel-frame-data"><span class="sel-data" id="w1-st"></span><button class="sel-iconbtn" type="button" id="w1-reset" aria-label="Start over"><i class="sel-icon sel-i-refresh"></i></button></div></header>
-      <div class="sel-frame-body" id="w1"><!-- the topic script builds the widget; its state goes in the border as a dot and a word --></div>
-      <footer class="sel-frame-foot"><button class="sel-btn sel-btn-good sel-btn-sm" type="button" id="w1-step">Next step</button></footer>
-    </section>
-  </div>
-  <!-- Checks: rendered from STUDY.mcq. Two per row. -->
-  <div class="sel-grid"><div class="sel-col-6" data-mcq="m1"></div><div class="sel-col-6" data-mcq="m2"></div></div>
+<!-- ===== AT A GLANCE (built by core JS from STUDY.intro and the sections' data-gist) ===== -->
+<section class="sec" id="start" data-title="At a glance">
+  <div id="introbox" class="sel-stack"></div>
 </section>
 
-<section class="sec" id="concept-2" data-title="Short name" data-pages="4">
-  <div class="sec-head"><h2>A definitions section</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-4)"></i>Read first</span></div>
-  <section class="sel-frame">
-    <header class="sel-frame-top"><div class="sel-frame-title"><h3>Definition</h3></div><div class="sel-frame-data"><span class="sel-data"><span class="sel-num">3</span> parts</span></div></header>
-    <div class="sel-frame-body"><dl class="sel-facts"><div><dt>Term</dt><dd>Meaning</dd></div></dl></div>
+<!-- ===== ONE SECTION PER CONCEPT =====
+  data-title  short sidebar name        data-gist  one sentence: the takeaway (used in At a glance and Overview)
+  data-pages  PDF pages of its slides    data-note  text instead of slides (e.g. photos of people)
+  Kind chip:  Concept (--data-4) for ideas and definitions, Method (--data-1) for procedures and patterns.
+  Anatomy, in this order (leave out parts that don't apply, never reorder):
+    1 part "Why you need it"   2 part "The idea" (.idea, one or two plain sentences)
+    3 Definition frame(s)       4 Watch it (data-walk)    5 Your turn (data-try)
+    6 Traps frame                7 Check(s) (data-mcq)     8 Extra (sel-disclosure, side material)
+  SAMPLE CONTENT BELOW (provable programming): replace it. -->
+<section class="sec" id="invariants" data-title="Loop invariants" data-pages="" data-gist="A condition that is true before the loop and stays true every time round; when the loop stops, it and the negated guard give the postcondition.">
+  <div class="sec-head"><h2>Loop invariants</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-4)"></i>Concept</span></div>
+  <div class="part"><h3>Why you need it</h3><p>You can't check a loop by running it for every input: there are too many inputs, and too many turns. You need one statement that is true at the start of every turn, so you can reason about all the turns at once.</p></div>
+  <div class="part"><h3>The idea</h3><p class="idea">An invariant is a promise the loop keeps every time it goes round. If the promise holds at the start, and one turn never breaks it, it still holds when the loop stops.</p></div>
+  <section class="sel-frame def" data-term="Loop invariant">
+    <header class="sel-frame-top"><div class="sel-frame-title"><h3>Loop invariant</h3></div><div class="sel-frame-data"><span class="sel-data"><i class="sel-dot" style="--dot:var(--data-4)"></i>Definition</span></div></header>
+    <div class="sel-frame-body">
+      <p class="def-statement">An assertion <span class="m">P</span> is an invariant of <span class="m">while B invariant P { S }</span> when:</p>
+      <ol class="def-list"><li><span class="m">P</span> holds just before the loop starts;</li><li>if <span class="m">P</span> and <span class="m">B</span> hold before the body <span class="m">S</span>, then <span class="m">P</span> holds after it.</li></ol>
+      <p>When the loop stops, <span class="m">P && !B</span> holds. You choose <span class="m">P</span> and <span class="m">B</span> so that this gives the postcondition.</p>
+      <dl class="sel-facts"><div><dt class="m">B</dt><dd>the guard: the loop runs while it is true</dd></div><div><dt class="m">P</dt><dd>the invariant</dd></div><div><dt class="m">S</dt><dd>the body: one turn of the loop</dd></div></dl>
+    </div>
   </section>
-  <div class="sel-grid"><div class="sel-col-6" data-mcq="m3"></div></div>
+  <div data-walk="w1"></div>
+  <section class="sel-frame traps">
+    <header class="sel-frame-top"><div class="sel-frame-title"><h3>Traps</h3></div><div class="sel-frame-data"><span class="sel-data tcount"></span></div></header>
+    <div class="sel-frame-body"><ul class="sel-rows">
+      <li><i class="sel-dot sel-dot-bad"></i><div class="sel-row-text"><span><b>An invariant that is true but useless.</b> <span class="m">true</span> is kept by every loop, but <span class="m">true && !B</span> rarely gives the postcondition. The invariant has to say enough.</span></div></li>
+      <li><i class="sel-dot sel-dot-bad"></i><div class="sel-row-text"><span><b>Only checking the start.</b> The body has to keep the invariant too, assuming the invariant and the guard at the start of the turn.</span></div></li>
+      <li><i class="sel-dot sel-dot-bad"></i><div class="sel-row-text"><span><b>Expecting it to hold on every line.</b> Inside the body it may be broken for a moment; it only has to hold again at the end of the turn.</span></div></li>
+    </ul></div>
+  </section>
+  <div data-mcq="m1"></div>
+</section>
+
+<section class="sec" id="conjunct" data-title="Remove a conjunct" data-pages="" data-gist="When the postcondition is P && Q, keep P as the invariant and loop while !Q.">
+  <div class="sec-head"><h2>Pattern: remove a conjunct</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-1)"></i>Method</span></div>
+  <div class="part"><h3>Why you need it</h3><p>Inventing an invariant out of nothing is hard. Patterns give you a starting point: they turn the postcondition, which you already know, into an invariant and a guard.</p></div>
+  <div class="part"><h3>The idea</h3><p class="idea">If you want <span class="m">P && Q</span> at the end, keep <span class="m">P</span> true all the time and loop until <span class="m">Q</span> becomes true.</p></div>
+  <section class="sel-frame def" data-term="Remove a conjunct">
+    <header class="sel-frame-top"><div class="sel-frame-title"><h3>Remove a conjunct</h3></div><div class="sel-frame-data"><span class="sel-data"><i class="sel-dot" style="--dot:var(--data-1)"></i>Pattern</span></div></header>
+    <div class="sel-frame-body">
+      <p class="def-statement">For a postcondition <span class="m">P && Q</span>: take <span class="m">P</span> as the invariant and <span class="m">!Q</span> as the guard.</p>
+      <pre class="code">while !Q
+  invariant P
+{
+  …
+}
+assert P && Q;</pre>
+      <p>When the loop stops the guard is false, so <span class="m">Q</span> holds; the invariant gives <span class="m">P</span>.</p>
+    </div>
+  </section>
+  <div data-walk="w2"></div>
+  <div data-try="t1"></div>
+  <section class="sel-frame traps">
+    <header class="sel-frame-top"><div class="sel-frame-title"><h3>Traps</h3></div><div class="sel-frame-data"><span class="sel-data tcount"></span></div></header>
+    <div class="sel-frame-body"><ul class="sel-rows">
+      <li><i class="sel-dot sel-dot-bad"></i><div class="sel-row-text"><span><b>Keeping the wrong conjunct.</b> Keep the one you can make true before the loop; the other becomes the exit condition.</span></div></li>
+      <li><i class="sel-dot sel-dot-bad"></i><div class="sel-row-text"><span><b>Forgetting to negate.</b> The guard is the <i>negation</i> of the dropped conjunct: the loop runs while it is still false.</span></div></li>
+      <li><i class="sel-dot sel-dot-bad"></i><div class="sel-row-text"><span><b>A body that ignores the guard.</b> Re-establishing the invariant usually needs the guard: in the square root, <span class="m">(r+1)*(r+1) &lt;= N</span> is what makes <span class="m">r := r + 1</span> safe.</span></div></li>
+    </ul></div>
+  </section>
+  <div data-mcq="m2"></div>
+  <details class="sel-disclosure"><summary>Extra: where this comes from <i class="sel-icon sel-i-chevron-down"></i></summary><div class="sel-disc-body"><p>Side material goes here, folded away: history, the book's numbering of the technique, things the slides mention in passing.</p></div></details>
+</section>
+
+<!-- ===== OVERVIEW (built by core JS): summary, concepts, every definition, every method, every trap ===== -->
+<section class="sec" id="overview" data-title="Overview">
+  <div class="sec-head"><h2>Overview</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-2)"></i>Summary</span></div>
+  <div id="overviewbox" class="sel-stack"></div>
 </section>
 
 <section class="sec" id="practice" data-title="Exam practice" data-pages="">
   <div class="sec-head"><h2>Exam-style practice</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-5)"></i>Your turn</span></div>
-  <div class="sel-grid">
-    <section class="sel-frame sel-col-7">
-      <header class="sel-frame-top"><div class="sel-frame-title"><h3>Learning goals</h3></div><div class="sel-frame-data"><span class="sel-data" id="goal-st"></span></div></header>
-      <div class="sel-frame-body" id="goals">
-        <label class="sel-check"><input type="checkbox" data-g="g1"><i class="sel-box"></i><span>LEARNING GOAL FROM THE LAST SLIDE.</span></label>
-      </div>
-    </section>
-    <div class="prose sel-col-5"><p>Tick a goal when you could do it on paper without this page. Each question works like a tutorial: write your attempt first, open hints one at a time only when you're stuck, then compare with the model answer and grade yourself honestly.</p></div>
-  </div>
+  <section class="sel-frame">
+    <header class="sel-frame-top"><div class="sel-frame-title"><h3>Learning goals</h3></div><div class="sel-frame-data"><span class="sel-data" id="goal-st"></span></div></header>
+    <div class="sel-frame-body" id="goals"></div>
+  </section>
+  <p class="prose" style="margin:0">Each question works like a tutorial: write your attempt first, open hints one at a time only when you're stuck, then compare with the model answer and grade yourself honestly.</p>
   <div class="sel-stack"><div data-open="o1"></div></div>
 </section>
 
 <section class="sec" id="cards" data-title="Flashcards">
   <div class="sec-head"><h2>Flashcards</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-5)"></i>Review</span></div>
-  <section class="sel-frame" id="cardbox" style="max-width:780px"></section>
+  <section class="sel-frame" id="cardbox"></section>
 </section>
 
 <section class="sec" id="quiz" data-title="Final quiz">
   <div class="sec-head"><h2>Final quiz</h2><span class="sel-data"><i class="sel-dot sel-dot-lg" style="--dot:var(--data-5)"></i>Test</span></div>
-  <section class="sel-frame" id="quizbox" style="max-width:780px"></section>
+  <section class="sel-frame" id="quizbox"></section>
 </section>
 
     <p class="small muted" style="margin:0">Built from SOURCE. Slide images are from that material. Your answers and progress are saved only in this browser.</p>
@@ -187,18 +241,144 @@ body.sel{overflow-x:clip}
 <script>
 /* map PDF page -> printed slide number if they differ (e.g. a skipped slide); else p=>p */
 window.SLIDE_NO=p=>p;
+/* SAMPLE DATA (provable programming): replace all of it. Strings may hold HTML; walkthrough and exercise states are
+   the code at that moment, with <mark> around what the step is about. Escape < and & inside code as &lt; and &amp;. */
 window.STUDY={
+ intro:{
+  question:"How do you design a loop so that you can prove it does what it should?",
+  text:"Every technique this week starts from the postcondition, the condition that must hold after the loop, and turns it into an invariant and a guard.",
+  goals:["Explain what a loop invariant is and check one: before the loop, through the body, at the exit.","Design a loop with the remove-a-conjunct pattern.","Spot the three classic mistakes with invariants and guards."]
+ },
+ walks:{
+  w1:{title:"checking an invariant",intro:"The loop below adds up 1 + 2 + … + N. Here is how you check that its invariant really is one.",
+   show:`s, n := 0, 0;
+while n != N
+  invariant s == n*(n+1)/2
+{
+  n := n + 1;
+  s := s + n;
+}
+assert s == N*(N+1)/2;`,
+   steps:[
+    {show:`<mark>s, n := 0, 0;</mark>
+while n != N
+  <mark>invariant s == n*(n+1)/2</mark>
+{
+  n := n + 1;
+  s := s + n;
+}
+assert s == N*(N+1)/2;`,say:"Check that it holds before the loop.",why:"With <span class='m'>s = 0</span> and <span class='m'>n = 0</span> the invariant says <span class='m'>0 == 0*1/2</span>, which is true. This is the first condition of the definition."},
+    {show:`s, n := 0, 0;
+while n != N
+  invariant s == n*(n+1)/2
+{
+  <mark>n := n + 1;</mark>
+  <mark>s := s + n;</mark>
+}
+assert s == N*(N+1)/2;`,say:"Check that one turn keeps it.",why:"Assume <span class='m'>s == n*(n+1)/2</span> at the start of the turn. After <span class='m'>n := n + 1</span> and <span class='m'>s := s + n</span>, the new s is the old sum plus the new n: <span class='m'>n(n+1)/2 + (n+1) = (n+1)(n+2)/2</span>, which is the invariant for the new n."},
+    {show:`s, n := 0, 0;
+while <mark>n != N</mark>
+  invariant s == n*(n+1)/2
+{
+  n := n + 1;
+  s := s + n;
+}
+<mark>assert s == N*(N+1)/2;</mark>`,say:"Check the exit.",why:"The loop stops when the guard <span class='m'>n != N</span> is false, so <span class='m'>n == N</span>. Put that into the invariant and you get exactly the postcondition."}
+   ]},
+  w2:{title:"integer square root",intro:"You want the integer square root r of N (N ≥ 0): the largest r with r·r ≤ N. Watch how the pattern builds the loop, one decision at a time.",
+   show:`assert (r*r <= N) && (N < (r+1)*(r+1));`,
+   steps:[
+    {show:`assert <mark>(r*r <= N) && (N < (r+1)*(r+1))</mark>;`,say:"Start from what you want at the end.",why:"Every pattern this week builds the invariant out of the postcondition, so that is always where you start."},
+    {show:`assert <mark>(r*r <= N)</mark> && <mark>(N < (r+1)*(r+1))</mark>;`,say:"Notice it is two conditions joined by &&.",why:"That is the signal for this pattern: you will keep one part and drop the other."},
+    {show:`r := 0;
+while ???
+  invariant <mark>r*r <= N</mark>
+{
+  ???
+}
+assert (r*r <= N) && (N < (r+1)*(r+1));`,say:"Keep the part you can make true at the start.",why:"With <span class='m'>r := 0</span>, <span class='m'>r*r &lt;= N</span> is true straight away. <span class='m'>N &lt; 1</span> is false for most N, so that part can't be the invariant."},
+    {show:`r := 0;
+while <mark>(r+1)*(r+1) <= N</mark>
+  invariant r*r <= N
+{
+  ???
+}
+assert (r*r <= N) && (N < (r+1)*(r+1));`,say:"Turn the dropped part into the guard, negated.",why:"The loop stops exactly when the guard is false, and the guard being false means the dropped part is true."},
+    {show:`r := 0;
+while (r+1)*(r+1) <= N
+  invariant r*r <= N
+{
+  ???
+}
+assert <mark>(r*r <= N) && (N < (r+1)*(r+1))</mark>;`,say:"Check the exit.",why:"The guard is false, so <span class='m'>N &lt; (r+1)*(r+1)</span>; the invariant still holds. Together they are the postcondition: the whole trick of the pattern."},
+    {show:`r := 0;
+while (r+1)*(r+1) <= N
+  invariant r*r <= N
+{
+  <mark>r := r + 1;</mark>
+}
+assert (r*r <= N) && (N < (r+1)*(r+1));`,say:"Write the body.",why:"The guard just told you <span class='m'>(r+1)*(r+1) &lt;= N</span>, so after <span class='m'>r := r + 1</span> the invariant <span class='m'>r*r &lt;= N</span> holds again. And r grows each turn, so the loop ends."}
+   ]}
+ },
+ tries:{
+  t1:{title:"integer division",intro:"Same pattern, new problem. For N ≥ 0 and D > 0 you want q = N div D. Take each step yourself.",
+   show:`// want: (q*D <= N) && (N < (q+1)*D)
+q := 0;
+while ???
+  invariant ???
+{
+  ???
+}`,
+   steps:[
+    {kind:"choice",ask:"Which conjunct do you keep as the invariant?",o:["<span class='m'>q*D &lt;= N</span>","<span class='m'>N &lt; (q+1)*D</span>","Both of them"],a:0,
+     notes:{1:"With q = 0 this says N &lt; D, which is false whenever N ≥ D. You couldn't start the loop.",2:"Then nothing is left for the guard, and you would need the postcondition before the loop even starts."},
+     explain:"<span class='m'>q := 0</span> makes <span class='m'>0 &lt;= N</span> true at once, so this is the part to keep.",
+     show:`// want: (q*D <= N) && (N < (q+1)*D)
+q := 0;
+while ???
+  invariant <mark>q*D <= N</mark>
+{
+  ???
+}`},
+    {kind:"write",ask:"Write the loop guard.",accept:["(q+1)*D<=N","N>=(q+1)*D","!(N<(q+1)*D)","D*(q+1)<=N"],answer:"<span class='m'>(q+1)*D &lt;= N</span>",
+     explain:"It is the negation of the conjunct you dropped, <span class='m'>N &lt; (q+1)*D</span>: the loop runs while that is still false.",
+     show:`// want: (q*D <= N) && (N < (q+1)*D)
+q := 0;
+while <mark>(q+1)*D <= N</mark>
+  invariant q*D <= N
+{
+  ???
+}`},
+    {kind:"choice",ask:"Why does the postcondition hold when the loop stops?",o:["Because q only ever grows","Because the guard is false, which gives N &lt; (q+1)*D, and the invariant still gives q*D &lt;= N","Because D &gt; 0"],a:1,
+     notes:{0:"That helps show the loop ends, not that the result is right.",2:"That is needed elsewhere, but it doesn't give you either conjunct."},
+     explain:"Invariant plus negated guard: exactly the pattern."},
+    {kind:"write",ask:"Write the body.",accept:["q:=q+1","q:=1+q"],answer:"<span class='m'>q := q + 1;</span>",
+     explain:"The guard tells you <span class='m'>(q+1)*D &lt;= N</span>, so after <span class='m'>q := q + 1</span>, <span class='m'>q*D &lt;= N</span> holds again.",
+     show:`// want: (q*D <= N) && (N < (q+1)*D)
+q := 0;
+while (q+1)*D <= N
+  invariant q*D <= N
+{
+  <mark>q := q + 1;</mark>
+}`}
+   ]}
+ },
+ overview:{summary:"<p>To prove a loop correct you find an <b>invariant</b>: true before the loop, kept by every turn, and together with the negated guard strong enough to give the postcondition. You rarely invent one from scratch. Patterns build it from the postcondition; the first is <b>remove a conjunct</b>: keep one part as the invariant and loop while the other is false.</p>"},
+ recipes:[
+  {name:"Check a loop invariant",steps:["Show it holds right before the loop.","Assume it and the guard at the start of a turn; show it holds after the body.","Show that invariant and negated guard together give the postcondition."]},
+  {name:"Remove a conjunct",steps:["Write the postcondition as P && Q.","Keep as invariant P the part you can make true at the start.","Make the guard !Q, the negation of the part you dropped.","Write a body that re-establishes P, using the guard, and makes progress towards Q."]}
+ ],
  mcq:{
-  m1:{q:"Question text (HTML allowed)",o:["Option A","Option B","Option C","Option D"],a:1,why:"Why the right answer is right.",notes:{0:"Why A is tempting but wrong.",2:"..."}},
-  m2:{q:"...",o:["...","..."],a:0,why:"..."},
-  m3:{q:"...",o:["...","...","..."],a:2,why:"..."},
-  f1:{q:"Quiz-only question (not placed in a section)",o:["...","..."],a:0,why:"..."}
+  m1:{q:"Which of these do you <b>not</b> have to check about a loop invariant?",o:["It holds just before the loop","If it and the guard hold before the body, it holds after","It holds after every single line inside the body","With the negated guard it gives the postcondition"],a:2,why:"Inside the body the invariant may be broken for a moment; it only has to hold again at the end of the turn.",notes:{3:"Strictly that's how you choose the invariant, but you do have to check it, or the invariant is useless."}},
+  m2:{q:"You keep <span class='m'>r*r &lt;= N</span> as the invariant for the square root. What is the guard?",o:["<span class='m'>(r+1)*(r+1) &lt;= N</span>","<span class='m'>r*r &lt;= N</span>","<span class='m'>N &lt; (r+1)*(r+1)</span>","<span class='m'>r &lt;= N</span>"],a:0,why:"The guard is the negation of the dropped conjunct <span class='m'>N &lt; (r+1)*(r+1)</span>.",notes:{2:"That is the dropped conjunct itself; the loop would stop at once for most N.",1:"That's the invariant; as a guard the loop would never stop."}},
+  f1:{q:"When you remove the conjunct Q from the postcondition P && Q, the guard becomes…",o:["Q","!Q","P","P && !Q"],a:1,why:"The loop runs while Q is still false, so it stops exactly when Q holds."}
  },
- final:["m1","m2","m3","f1"],
+ final:["m1","m2","f1"],
  open:{
-  o1:{q:"Exam-style question",hints:["Gentle nudge","More specific","Almost the method"],answer:"<p>Model answer, written as a full-marks exam answer.</p>"}
+  o1:{q:"Design a loop that computes the largest k with 2<sup>k</sup> ≤ N (for N ≥ 1), using remove a conjunct. Give the postcondition, the invariant, the guard, the initialisation and the body.",hints:["Keep a variable p == 2<sup>k</sup> alongside k, so you don't need powers in the guard.","Postcondition: p == 2<sup>k</sup> && p ≤ N && N &lt; 2p. Which part can't you make true at the start?","Drop N &lt; 2p: the guard is 2p ≤ N. Start with k, p := 0, 1."],
+   answer:"<p>Postcondition <span class='m'>p == pow(2,k) && p &lt;= N && N &lt; 2*p</span>. Invariant <span class='m'>p == pow(2,k) && p &lt;= N</span>, true after <span class='m'>k, p := 0, 1</span> because N ≥ 1. Guard <span class='m'>2*p &lt;= N</span>, the negation of the dropped conjunct. Body <span class='m'>k, p := k + 1, 2*p</span>: the guard gives <span class='m'>2*p &lt;= N</span>, so the new p still satisfies <span class='m'>p &lt;= N</span>. On exit <span class='m'>N &lt; 2*p</span>, so with the invariant this is the postcondition.</p>"}
  },
- cards:[["Term","Definition or fact"]]
+ cards:[["Loop invariant","True before the loop and kept by every turn; with the negated guard it gives the postcondition."],["Remove a conjunct","Postcondition P && Q: invariant P, guard !Q."]]
 };
 </script>
 
@@ -206,7 +386,7 @@ window.STUDY={
 /*CORE-JS-START*/
 {
 const D=window.STUDY,KEY=document.body.dataset.key||"study";
-let S={mcq:{},open:{},cards:{},gates:{},goals:{}};
+let S={mcq:{},open:{},cards:{},gates:{},goals:{},tries:{}};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const L="ABCDEFGH";
@@ -261,10 +441,6 @@ document.querySelectorAll("[data-open]").forEach((el,k)=>{
     an.querySelectorAll("input[type=radio]").forEach(r=>r.onchange=()=>{S.open[id]={...(S.open[id]||{}),g:r.value};save();os.innerHTML=gradeData(r.value)});
     const ld=an.querySelector(".ld");if(ld)ld.onclick=()=>window.STUDY_LOAD&&window.STUDY_LOAD(o.load)};
 });
-/* goals */
-{const gs=[...document.querySelectorAll("#goals input[data-g]")],gst=document.getElementById("goal-st");
- const paint=()=>{const n=gs.filter(c=>c.checked).length;gst.innerHTML=`<span class="sel-meter" style="--n:${gs.length};--k:${n}" role="img" aria-label="${n} of ${gs.length} goals ticked"><i></i></span><span class="sel-num">${n}/${gs.length}</span>`};
- gs.forEach(c=>{c.checked=!!S.goals[c.dataset.g];c.onchange=()=>{S.goals[c.dataset.g]=c.checked;save();paint()}});paint()}
 /* flashcards */
 const cb=document.getElementById("cardbox");
 if(cb&&D.cards){let order=D.cards.map((_,i)=>i),i=0,back=false;
@@ -290,6 +466,77 @@ if(qb&&D.final){let ids=[],k=0,score=0,wrong=[];
   qb.innerHTML=frame("Final quiz",`<span class="sel-data"><span class="sel-num">${D.final.length}</span> questions</span>`,`<p>Questions from the whole lecture, one at a time. This score is separate from the checks above, so you can take it as often as you like.</p>`,`<button type="button" class="sel-btn sel-btn-good sel-btn-sm" id="qs">Start the quiz</button>`);
   document.getElementById("qs").onclick=()=>start(D.final);
 }
+/* at a glance: the question, the concepts (from each section's data-gist), the goals */
+const concepts=[...document.querySelectorAll("section.sec[data-gist]")];
+const conceptRows=()=>`<ul class="sel-rows">${concepts.map(s=>{const k=s.querySelector(".sec-head .sel-data");return `<li><i class="sel-dot sel-dot-ink"></i><div class="sel-row-text"><span><a href="#${s.id}"><b>${s.querySelector(".sec-head h2").textContent}</b></a></span><span class="small">${s.dataset.gist}</span></div>${k?`<span class="sel-data sel-muted">${k.textContent.trim()}</span>`:""}</li>`}).join("")}</ul>`;
+{const ib=document.getElementById("introbox"),I=D.intro||{};
+ if(ib)ib.innerHTML=`<section class="sel-frame">${frame("What this lecture answers","",`<p class="intro-q">${I.question||""}</p>${I.text?`<p>${I.text}</p>`:""}`)}</section>
+  <section class="sel-frame">${frame("The concepts",`<span class="sel-data"><span class="sel-num">${concepts.length}</span> in this order</span>`,conceptRows())}</section>
+  ${(I.goals||[]).length?`<section class="sel-frame">${frame("After this you can","",`<ul class="sel-rows">${I.goals.map(g=>`<li><i class="sel-dot sel-dot-ring sel-dot-muted"></i><div class="sel-row-text"><span>${g}</span></div></li>`).join("")}</ul>`)}</section>`:""}`;
+ const gl=document.getElementById("goals");if(gl&&I.goals)gl.innerHTML=I.goals.map((g,i)=>`<label class="sel-check"><input type="checkbox" data-g="g${i+1}"><i class="sel-box"></i><span>${g}</span></label>`).join("")}
+/* traps: count in the border */
+document.querySelectorAll(".traps").forEach(t=>{const n=t.querySelectorAll("li").length,c=t.querySelector(".tcount");if(c)c.innerHTML=`<span class="sel-num">${n}</span> to avoid`});
+/* walkthroughs: one step at a time, what happens and why, the state of the work above it */
+document.querySelectorAll("[data-walk]").forEach(el=>{
+  const id=el.dataset.walk,w=(D.walks||{})[id];if(!w)return;el.classList.add("sel-frame","walk");let k=0,all=false;const n=w.steps.length;
+  const stateAt=i=>{for(let j=i;j>=0;j--)if(w.steps[j].show!=null)return w.steps[j].show;return w.show||""};
+  const draw=()=>{const st=w.steps[k],sh=stateAt(k);
+    el.innerHTML=frame(`Watch it: ${w.title}`,`<span class="sel-data">Step <span class="sel-num">${k+1}</span> of <span class="sel-num">${n}</span></span><span class="sel-meter" style="--n:${n};--k:${k+1}" role="img" aria-label="Step ${k+1} of ${n}"><i></i></span><button class="sel-iconbtn" type="button" data-w="-1" aria-label="Previous step"${k?"":" disabled"}><i class="sel-icon sel-i-caret-left"></i></button><button class="sel-iconbtn" type="button" data-w="1" aria-label="Next step"${k<n-1?"":" disabled"}><i class="sel-icon sel-i-caret-right"></i></button>`,
+      `${w.intro?`<p>${w.intro}</p>`:""}${all?`<ol class="wall">${w.steps.map(s=>`<li><b>${s.say}</b>${s.why?`<p>${s.why}</p>`:""}</li>`).join("")}</ol>`:`${sh?`<pre class="code">${sh}</pre>`:""}<div class="wstep" aria-live="polite"><p class="wsay">${st.say}</p>${st.why?`<p class="wwhy"><b>Why.</b> ${st.why}</p>`:""}</div>`}<div class="linkrow"><button type="button" class="sel-action wa">${all?"Back to one step at a time":"Show all steps as a list"}</button></div>`,
+      all?"":`<button class="sel-btn ${k<n-1?"sel-btn-good":"sel-btn-neutral"} sel-btn-sm wn" type="button">${k<n-1?"Next step":"Start over"}</button>`);
+    el.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{k=Math.max(0,Math.min(n-1,k+ +b.dataset.w));draw()});
+    el.querySelector(".wa").onclick=()=>{all=!all;draw()};const nb=el.querySelector(".wn");if(nb)nb.onclick=()=>{k=k<n-1?k+1:0;draw()};
+    el.dispatchEvent(new CustomEvent("study:walk",{bubbles:true,detail:{id,step:k}}))};
+  draw();
+});
+/* your turn: the learner takes each step; choice steps are checked, written steps compared and self-marked */
+const norm=s=>String(s).toLowerCase().replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/\s+/g,"").replace(/;$/,"");
+document.querySelectorAll("[data-try]").forEach(el=>{
+  const id=el.dataset.try,t=(D.tries||{})[id];if(!t)return;el.classList.add("sel-frame","try");const n=t.steps.length;let k=0,res=[],answered=false,hint=false;
+  const stateAt=i=>{for(let j=i;j>=0;j--)if(t.steps[j].show!=null)return t.steps[j].show;return t.show||""};
+  const prev=()=>{const p=(S.tries||{})[id];return p?data(p.right===n?"good":"warn",`Done before, ${p.right}/${n}`):data("muted","Not done",1)};
+  const draw=()=>{
+    if(k>=n){const r=res.filter(Boolean).length;S.tries[id]={right:r};save();progress();
+      el.innerHTML=frame(`Your turn: ${t.title}`,`<span class="sel-data">${data(r===n?"good":"warn",`${r} of ${n} right`)}</span>`,`${stateAt(n-1)?`<pre class="code">${stateAt(n-1)}</pre>`:""}<ul class="sel-rows tdone">${t.steps.map((s,i)=>`<li><i class="sel-dot sel-dot-${res[i]?"good":"bad"}"></i><div class="sel-row-text"><span>${s.ask}</span></div></li>`).join("")}</ul>`,`<button class="sel-btn sel-btn-neutral sel-btn-sm" type="button" id="${id}-again">Do it again</button>`);
+      document.getElementById(`${id}-again`).onclick=()=>{k=0;res=[];answered=false;hint=false;draw()};return}
+    const st=t.steps[k],sh=answered?stateAt(k):stateAt(k-1);
+    const done=k?`<ul class="sel-rows tdone">${t.steps.slice(0,k).map((s,i)=>`<li><i class="sel-dot sel-dot-${res[i]?"good":"bad"}"></i><div class="sel-row-text"><span>${s.ask}</span></div></li>`).join("")}</ul>`:"";
+    let input="";
+    if(st.kind==="choice")input=`<div class="opts">${st.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}"><span class="k">${L[i]}</span><span class="ot">${o}</span><span class="res"></span></button>`).join("")}</div>`;
+    else input=`<div class="sel-field sel-field-wide"><label for="${id}-in">Your answer</label><input id="${id}-in" class="sel-input" type="text" autocomplete="off" spellcheck="false" style="font-family:var(--font-mono)"></div>`;
+    el.innerHTML=frame(`Your turn: ${t.title}`,`<span class="sel-data">Step <span class="sel-num">${k+1}</span> of <span class="sel-num">${n}</span></span><span class="sel-meter" style="--n:${n};--k:${k}" role="img" aria-label="${k} of ${n} steps done"><i></i></span><span class="sel-data">${prev()}</span>`,
+      `${k===0&&t.intro?`<p>${t.intro}</p>`:""}${sh?`<pre class="code">${sh}</pre>`:""}${done}<p class="q">${st.ask}</p>${input}<div class="linkrow">${st.hint&&!answered?`<button type="button" class="sel-action th">${hint?"Hide hint":"Show a hint"}</button>`:""}</div>${st.hint&&hint&&!answered?`<p>${st.hint}</p>`:""}<div class="qnote tfb" hidden></div>`,
+      st.kind==="choice"?`<button class="sel-btn sel-btn-good sel-btn-sm tn" type="button" hidden>${k<n-1?"Next step":"Finish"}</button>`:`<button class="sel-btn sel-btn-good sel-btn-sm tc" type="button">Check</button><button class="sel-btn sel-btn-good sel-btn-sm tn" type="button" hidden>${k<n-1?"Next step":"Finish"}</button>`);
+    const fb=el.querySelector(".tfb"),tn=el.querySelector(".tn"),th=el.querySelector(".th");
+    if(th)th.onclick=()=>{hint=!hint;draw()};
+    tn.onclick=()=>{k++;answered=false;hint=false;draw();el.scrollIntoView({block:"nearest"})};
+    const finish=(ok,html)=>{answered=true;res[k]=ok;const sh2=stateAt(k);const pre=el.querySelector("pre.code");if(pre&&sh2)pre.innerHTML=sh2;fb.hidden=false;fb.innerHTML=html;tn.hidden=false;const lr=el.querySelector(".th");if(lr)lr.remove()};
+    if(st.kind==="choice")el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const pick=+b.dataset.i,ok=pick===st.a;
+      el.querySelectorAll(".opt").forEach((x,i)=>{x.disabled=true;if(i===st.a)x.querySelector(".res").innerHTML=`<span class="sel-data">${data("good","Correct")}</span>`;else if(i===pick)x.querySelector(".res").innerHTML=`<span class="sel-data">${data("bad","Your answer")}</span>`;if(i===pick)x.classList.add("picked")});
+      finish(ok,`<div class="sel-notice${ok?"":" sel-notice-bad"}"><div><b>${ok?"Right.":"Not quite."}</b> ${!ok&&st.notes&&st.notes[pick]?st.notes[pick]+" ":""}${st.explain||""}</div></div>`)});
+    else{const inp=el.querySelector("input"),tc=el.querySelector(".tc");
+      const check=()=>{const v=inp.value;if(!v.trim()){fb.hidden=false;fb.innerHTML=`<p class="small">Write something first, even a guess.</p>`;return}
+        const ok=(st.accept||[]).some(a=>norm(a)===norm(v));inp.disabled=true;tc.remove();
+        if(ok)finish(true,`<div class="sel-notice"><div><b>Right.</b> ${st.explain||""}</div></div>`);
+        else{finish(false,`<div class="sel-notice sel-notice-warn"><div><b>Compare with the expected answer:</b> ${st.answer} ${st.explain||""}</div></div><div class="linkrow" role="radiogroup" aria-label="Mark your answer"><span class="small">Was yours the same?</span><label class="sel-radio"><input type="radio" name="${id}-m${k}" value="1"><i class="sel-ring"></i><span>Yes, written differently</span></label><label class="sel-radio"><input type="radio" name="${id}-m${k}" value="0" checked><i class="sel-ring"></i><span>No</span></label></div>`);
+          el.querySelectorAll(`input[name="${id}-m${k}"]`).forEach(r=>r.onchange=()=>{res[k]=r.value==="1"})}};
+      tc.onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check()}}
+  };
+  draw();
+});
+/* overview: summary, the concepts, every definition and every trap on the page, and the methods */
+{const ob=document.getElementById("overviewbox"),O=D.overview||{};
+ if(ob){const defs=[...document.querySelectorAll(".def[data-term]")],traps=[...document.querySelectorAll(".traps li")];
+  const defRow=d=>{const sec=d.closest("section.sec"),st=d.querySelector(".def-statement"),extra=[...d.querySelectorAll(".def-list,pre.code")].map(x=>x.outerHTML).join("");return `<li><i class="sel-dot" style="--dot:var(--data-4)"></i><div class="sel-row-text ov-def"><span><b>${d.dataset.term}</b></span>${st?`<p>${st.innerHTML}</p>`:""}${extra}</div>${sec?`<a class="sel-action" href="#${sec.id}">Section</a>`:""}</li>`};
+  ob.innerHTML=`${O.summary?`<section class="sel-frame">${frame("In short","",O.summary)}</section>`:""}
+   <section class="sel-frame">${frame("Concepts",`<span class="sel-data"><span class="sel-num">${concepts.length}</span></span>`,conceptRows())}</section>
+   ${defs.length?`<section class="sel-frame">${frame("Definitions",`<span class="sel-data"><span class="sel-num">${defs.length}</span></span>`,`<ul class="sel-rows">${defs.map(defRow).join("")}</ul>`)}</section>`:""}
+   ${(D.recipes||[]).length?`<section class="sel-frame">${frame("Methods",`<span class="sel-data"><span class="sel-num">${D.recipes.length}</span></span>`,D.recipes.map(r=>`<div class="sel-group">${r.name}</div><ol class="def-list">${r.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`).join(""))}</section>`:""}
+   ${traps.length?`<section class="sel-frame">${frame("Traps",`<span class="sel-data"><span class="sel-num">${traps.length}</span> to avoid</span>`,`<ul class="sel-rows">${traps.map(t=>`<li>${t.innerHTML}</li>`).join("")}</ul>`)}</section>`:""}`}}
+/* goals */
+{const gs=[...document.querySelectorAll("#goals input[data-g]")],gst=document.getElementById("goal-st");
+ const paint=()=>{const n=gs.filter(c=>c.checked).length;gst.innerHTML=`<span class="sel-meter" style="--n:${gs.length};--k:${n}" role="img" aria-label="${n} of ${gs.length} goals ticked"><i></i></span><span class="sel-num">${n}/${gs.length}</span>`};
+ gs.forEach(c=>{c.checked=!!S.goals[c.dataset.g];c.onchange=()=>{S.goals[c.dataset.g]=c.checked;save();paint()}});paint()}
 /* sidebar nav, phone menu, progress */
 const shell=document.getElementById("shell"),mb=document.getElementById("menu-btn");
 const setMenu=open=>{if(open)shell.setAttribute("data-menu","");else shell.removeAttribute("data-menu");mb.setAttribute("aria-expanded",open);mb.setAttribute("aria-label",open?"Close sections":"Open sections");mb.innerHTML=`<i class="sel-icon sel-i-${open?"close":"menu"}"></i>`};
@@ -298,10 +545,13 @@ const secs=[...document.querySelectorAll("section.sec[data-title]")],nl=document
 nl.innerHTML=secs.map(s=>`<a class="sel-nav" href="#${s.id}" data-s="${s.id}"><i class="sel-dot"></i><span class="nl">${s.dataset.title}</span><span class="sel-data"></span></a>`).join("");
 nl.querySelectorAll("a").forEach(a=>a.onclick=()=>setMenu(false));
 function progress(){
-  const all=[...document.querySelectorAll("[data-mcq]")].map(e=>e.dataset.mcq),done=all.filter(id=>id in S.mcq),ok=done.filter(id=>S.mcq[id]);
-  const mt=document.getElementById("meter"),me=mt.querySelector(".sel-meter");me.style.setProperty("--k",Math.round(done.length/all.length*10));me.setAttribute("aria-label",`${done.length} of ${all.length} checks answered, ${ok.length} right first time`);
-  mt.querySelector(".sel-num").textContent=`${done.length}/${all.length}`;mt.querySelector(".sel-small").textContent=`Checks answered, ${ok.length} right first time. Saved in this browser.`;
-  secs.forEach(s=>{const ids=[...s.querySelectorAll("[data-mcq]")].map(e=>e.dataset.mcq),a=nl.querySelector(`[data-s="${s.id}"] .sel-data`);if(!ids.length){a.innerHTML="";return}const n=ids.filter(id=>id in S.mcq).length;a.innerHTML=`<span class="sel-num">${n}/${ids.length}</span>`});
+  /* progress = checks answered + "your turn" exercises finished */
+  const items=root=>[...root.querySelectorAll("[data-mcq],[data-try]")].map(e=>e.dataset.mcq?["m",e.dataset.mcq]:["t",e.dataset.try]);
+  const isDone=([t,id])=>t==="m"?id in S.mcq:id in S.tries;
+  const all=items(document),done=all.filter(isDone),ok=done.filter(([t,id])=>t==="m"&&S.mcq[id]).length,tot=Math.max(all.length,1);
+  const mt=document.getElementById("meter"),me=mt.querySelector(".sel-meter");me.style.setProperty("--k",Math.round(done.length/tot*10));me.setAttribute("aria-label",`${done.length} of ${all.length} checks and exercises done`);
+  mt.querySelector(".sel-num").textContent=`${done.length}/${all.length}`;mt.querySelector(".sel-small").textContent=`Checks and exercises done, ${ok} checks right first time. Saved in this browser.`;
+  secs.forEach(s=>{const its=items(s),a=nl.querySelector(`[data-s="${s.id}"] .sel-data`);if(!its.length){a.innerHTML="";return}a.innerHTML=`<span class="sel-num">${its.filter(isDone).length}/${its.length}</span>`});
   const f=document.getElementById("f-mcq");if(f)f.textContent=all.length;
 }
 progress();
@@ -313,7 +563,8 @@ secs.forEach(s=>io.observe(s));
 
 <script>
 {
-/* ---- topic script: hero mechanism, widgets, simulators. Wrap in { }, declare before use.
+/* ---- topic script: widgets, simulators, tracers. Wrap in { }, declare before use.
+   A widget can follow a walkthrough: document.addEventListener("study:walk",e=>{ if(e.detail.id==="w2") show(e.detail.step) }).
    Widget state goes in its frame border as a dot and a word; write icon classes out in full (sel-i-NAME) so prepare_site.py keeps them. ---- */
 }
 </script>

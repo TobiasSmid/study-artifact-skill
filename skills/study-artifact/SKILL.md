@@ -1,94 +1,135 @@
 ---
 name: study-artifact
-description: Turn a lecture, handout, slide deck or whole topic into one interactive study page (artifact) in the Selective V2 design system that covers every slide, with simulators, predict-first exercises, MCQs, exam-style questions with hints, flashcards and a final quiz. Use when the user asks to study, revise or learn a lecture, handout, chapter or topic interactively.
+description: Turn a lecture, handout, slide deck or whole topic into one interactive study page (artifact) in the Selective V2 design system that teaches every concept step by step (why, idea, definition, narrated walkthrough, your turn, traps, check) and ends with an overview, exam practice, flashcards and a quiz. Use when the user asks to study, revise or learn a lecture, handout, chapter or topic interactively.
 ---
 
 # Study artifact
 
-Build one published web page per lecture (or per topic) that a student works through from top to bottom and that replaces re-reading the slides. It is built in **Selective V2**, the user's own design system, which ships complete inside this skill at `assets/selective-v2/` (rules, tokens, CSS, component READMEs and previews, icons, fonts). The worked example is `references/example-turing-machines.html` (Automata, Lecture 9). Open it before your first build: it sets the quality bar and shows every component and widget in use.
+Build one published web page per lecture (or per topic) that **teaches** the material: a student who missed the lecture should understand it from this page alone, and one who attended should stop needing the slides. It is built in **Selective V2**, the user's own design system, which ships complete inside this skill at `assets/selective-v2/`.
+
+`assets/template.html` is both the shell and the worked example: its sample content (loop invariants and the remove-a-conjunct pattern) shows every part of a section in the right order. Read it before your first build. `references/widgets-turing-machines.html` is an older page kept only for its widget code (state-diagram drawer, tape, simulator with predict mode); **its structure is the old one, so don't copy its layout**.
 
 ## What the learner wants (non-negotiable)
 
-- **Fully encompassing.** Every fact, definition, example, claim and learning goal from the source appears somewhere on the page. Keep a coverage map (slide → section) and check it at the end. Content the slides mark as "not part of the material" is still mentioned once, labelled as such.
-- **The learner does the work.** Mix the teaching mode by concept:
-  - **Try first** for mechanics and procedures (tracing, computing, constructing, applying a rule): open with a predict gate, then explain, then check.
-  - **Read first** for definitions, theorems, history and comparisons: explain, then check.
-  - **Hands-on** for anything that can be simulated: a working widget the learner drives.
-  Hints are revealed one at a time and answers only on request. Never auto-reveal.
-- **The original slides are there too.** Every section has a "Show original slides" link that opens a frame with the real slide images. Every concept is also rebuilt as an interactive visual where it has a mechanism.
-- **Exercises in four kinds:** checks (MCQs) after each idea, hands-on simulations, exam-style open questions (attempt box, 3 graded hints, model answer, self-grade), flashcards, and a final mixed quiz.
+- **Explanation first, not slides cut into boxes.** Every concept is taught: why it is needed, what the idea is, the exact definition, a worked example narrated step by step, then the learner does one. A page that lists definitions, a widget and a quiz per section has failed, however complete it is.
+- **Straight definitions they can find again.** Every term and every method gets a definition frame with the exact wording, and all of them are gathered in the Overview at the end.
+- **The learner does the work, after they have something to work with.** Never open a section with a question. Questions come after the idea and the walkthrough: first "watch one", then "do one". Hints are revealed one at a time and answers only on request.
+- **Fully encompassing.** Every fact, definition, example, claim and learning goal from the source appears somewhere on the page. Keep a coverage map (slide → section) and check it at the end. Side material (history, asides, "not examined") goes in a folded Extra, never in the main flow.
+- **An overview at the end.** A short summary, the concepts with their one-line gist, every definition, every method as numbered steps, and every trap. This is what they reread the night before the exam.
+- **The original slides are one click away** in every section that covers slides.
+
+## Page structure
+
+One reading column, top to bottom:
+
+1. **At a glance:** the question the lecture answers, the concepts in order with one sentence each, and what the learner can do afterwards. (Built from `STUDY.intro` and each section's `data-gist`.)
+2. **One section per concept**, in an order that teaches (usually the lecture's order; move a concept earlier if a later one depends on it).
+3. **Overview:** summary, concepts, all definitions, all methods, all traps. (Built automatically from the page plus `STUDY.overview` and `STUDY.recipes`.)
+4. **Exam practice:** learning-goal checklist and 3–5 exam-style questions.
+5. **Flashcards** and a **final quiz**.
+
+### Anatomy of a concept section
+
+Always in this order. Leave out a part that doesn't apply (a pure definition has no walkthrough of a method), but never reorder.
+
+1. **Why you need it** (`.part`): the problem this concept solves, in two to four sentences, concrete. What goes wrong, or what we couldn't do, without it.
+2. **The idea** (`.part` with `.idea`): one or two plain sentences, no notation, an analogy if a good one exists. If the learner remembered only this, what should it be?
+3. **Definition** (`.def` frame, one per term or method): the exact statement as the course gives it, with its notation, then every symbol explained in a `sel-facts` list. Numbered conditions go in `.def-list`. A method or pattern also gets one (its shape, e.g. the code skeleton), and a matching entry in `STUDY.recipes`.
+4. **Watch it** (`data-walk`): one worked example, built step by step. Each step shows the state of the work (code, derivation, tape, table) with `<mark>` on what changes, a bold line saying **what** happens, and a "Why." line saying **why that step is the right move**. The why is the point: it is the reasoning a tutor would say out loud. Use 3–8 steps. Prefer the slides' own example; if they have none, make one and verify it.
+5. **Your turn** (`data-try`): a different example of the same kind, where the learner takes the same steps. Use `choice` steps for decisions (which part to keep, which rule applies), with misconception distractors and `notes`, and `write` steps for things they produce (a guard, a formula, the next line), with an `accept` list and the model `answer`. Every step has an `explain`. Use 3–6 steps.
+6. **Traps** (`.traps` frame): the two to four mistakes students actually make with this concept, each as a bold one-line name and a sentence on why it's wrong and what to do instead.
+7. **Check** (`data-mcq`): one or two questions on the concept as a whole.
+8. **Extra** (`sel-disclosure`, optional): history, the book's numbering, asides, slides' "not examined" material.
+
+A section can hold a topic widget (simulator, tracer, plot) between Your turn and Traps, or inside Watch it via the `study:walk` event, when the concept has a mechanism the learner should play with. The widget never replaces the walkthrough.
+
+Kind chip in the section head: **Concept** (`--data-4`) for ideas and definitions, **Method** (`--data-1`) for procedures and patterns.
+
+## Writing so it teaches
+
+- Write like a good tutor talking to one student: short paragraphs, second person, plain words first and the formal term right after ("the condition that must hold after the loop, the postcondition").
+- **Define every symbol and term at first use.** No notation appears before the sentence that explains it. If the course's notation is heavy, say what each part means in words in the definition frame.
+- Show before you formalise, and say why before you say how. Each paragraph answers one question the learner would ask next.
+- Tie every step to the idea: in walkthroughs, the why-line should usually point back to the idea or the definition ("this is the second condition of the definition").
+- Keep the course's own notation and wording in definitions; explain it, don't replace it.
+- Prefer one good example worked properly over three shown quickly.
+- No filler sentences, no "In this section we will…". The section heading already says that.
 
 ## Workflow
 
-1. **Find the source.** Attached files first, then connected apps (Google Drive: search the course code or "handout"/"lecture" + number), then the user's computer through the device bridge. If several files match, take the most specific one (handout N for lecture N), and say which you used.
-2. **Extract and look.** Run `python3 scripts/render_slides.py SOURCE OUTDIR --skip <pages>`. Read `text.txt`, then **look at every page** (the contact sheets `sheet-*.png`, and the full renders of any page with a diagram, formula or table). Text extraction drops symbols such as □, arrows and subscripts, and never contains diagrams. Zoom into diagrams (crop the PNG) before transcribing transitions, labels or numbers.
+1. **Find the source.** Attached files first, then connected apps (Google Drive: search the course code or "handout"/"lecture" + number), then the user's computer through the device bridge. If several files match, take the most specific one, and say which you used.
+2. **Extract and look.** Run `python3 scripts/render_slides.py SOURCE OUTDIR --skip <pages>`. Read `text.txt`, then **look at every page** (the contact sheets `sheet-*.png`, and the full renders of any page with a diagram, formula, code or table). Text extraction drops symbols such as □, arrows and subscripts, and never contains diagrams. Zoom into diagrams (crop the PNG) before transcribing anything from them.
    - In `--skip`, put the title page and any slide showing a **photograph of a real person**. Those images aren't embedded; rebuild their content as text and give the section a `data-note`.
-3. **Plan.** Make 8–16 sections, one per concept, in lecture order, ending with Exam practice, Flashcards and Final quiz. For each section, write down: the slides it covers (`data-pages`, PDF page numbers), its mode, its widget (if any), and its 1–3 checks. If the printed slide numbers differ from the PDF pages, set `window.SLIDE_NO`.
-4. **Build from `assets/template.html`.** Copy it to `site/index.html` and the slide WebPs to `site/slides/`. Keep the CORE JS block and the template's `<style>` block unchanged. Add the sections, the `window.STUDY` data, topic CSS (from tokens only) and the topic script. Then run `python3 scripts/prepare_site.py site`, which writes `site/ds/` (tokens, bundle trimmed to the icons the page uses, layout, scrollbars). Run it again whenever you add an icon.
-5. **Verify the content like an examiner.** This is what makes the page trustworthy:
-   - Any algorithm, machine, formula or worked example on the page gets implemented in code (one engine that also drives the widgets). Replay the slides' own traces and examples and compare them step for step.
-   - Brute-force or property-test it against its intended specification: all inputs up to some size, random cases, edge cases (empty input, 0, leading zeros).
-   - Check every MCQ answer and every model answer the same way where it is checkable.
-   - **Lecture slides can be wrong.** If the slide's own material fails a check, don't silently fix it. Add a "Bug hunt" gate: the learner runs the failing input themselves, and the reveal explains the cause and a verified fix. Offer the corrected version in the widget, and suggest checking with the lecturer. Tell the user about it in your final message. (The worked example found two such bugs: a missing transition in the monus machine, and an aⁱbⁱcⁱ machine that accepts abcabc.)
-6. **Check the page.** Run `python3 scripts/check_page.py site shots`. Fix console errors, any warning about answers being visible before a click, and sideways scroll at 390px. Look at the screenshots **once** (desktop, phone, dark), fix what's broken, and move on.
-7. **Publish** with the artifact server's `publish_files`: `index.html`, everything in `ds/`, and every `slides/pNN.webp` the page references, with a title like "<Topic> Study" and icon `book`. Before publishing, look at every image you send (the contact sheets suffice). To restyle an existing study page, republish with `mode: "patch"`.
-8. **Report:** a one-line summary of the page, any errors you found in the source material, and one natural next step (e.g. "want the next handout too?"). The publish card carries the link.
+3. **Plan the teaching, not the slides.** List the concepts (usually 4–10), the order that teaches them, and for each: why it's needed, the idea in one sentence (`data-gist`), its definitions, the worked example for Watch it, the different example for Your turn, its traps, and the slides it covers (`data-pages`). Write `STUDY.intro`, `STUDY.overview.summary` and `STUDY.recipes` from this plan. If printed slide numbers differ from PDF pages, set `window.SLIDE_NO`.
+4. **Build from `assets/template.html`.** Copy it to `site/index.html` and the slide WebPs to `site/slides/`. Keep the template's `<style>` and CORE JS blocks unchanged; replace the sample sections and the sample `window.STUDY` data; add topic CSS (tokens only) and a topic script if there are widgets. Then run `python3 scripts/prepare_site.py site`, which writes `site/ds/` (tokens, bundle trimmed to the icons the page uses, layout, scrollbars). Run it again whenever you add an icon.
+5. **Verify the content like an examiner.**
+   - Every walkthrough and every Your-turn exercise is checked: run the code, evaluate the formula, replay the trace. Generate the states and answers with code where possible rather than by hand.
+   - Any algorithm, machine or formula on the page gets implemented (one engine that also drives the widgets). Replay the slides' own examples and compare step for step; brute-force or property-test against the intended specification (all inputs up to some size, edge cases).
+   - Check every MCQ answer, every `accept` list (does each accepted form really mean the same?) and every model answer.
+   - **Lecture slides can be wrong.** If the slide's own material fails a check, don't silently fix it: put it in the section as a "Bug hunt" gate (the learner runs the failing case, the reveal explains the cause and a verified fix), and tell the user in your final message.
+6. **Check the page.** Run `python3 scripts/check_page.py site shots`. Fix console errors, any warning about answers visible before a click, and sideways scroll at 390px. Look at the screenshots **once** (desktop, phone, dark), and read one section top to bottom as the student would: does each part follow from the one before? Fix what's broken and move on.
+7. **Publish** with the artifact server's `publish_files`: `index.html`, everything in `ds/`, and every `slides/pNN.webp` the page references, with a title like "<Topic> Study" and icon `book`. Look at every image you send first (the contact sheets suffice). To rebuild an existing study page, republish to the same artifact with `mode: "patch"` and `remove` for files it no longer uses.
+8. **Report:** one line on the page, any errors found in the source material, and one natural next step. The publish card carries the link.
+
+## Component reference (rendered by CORE JS from `window.STUDY`)
+
+| Part | Markup | Data |
+|---|---|---|
+| At a glance | `<div id="introbox">` in `section#start` | `intro = {question, text, goals:[…]}`; concepts come from each section's `data-gist` |
+| Section | `<section class="sec" id data-title data-gist data-pages>` + `.sec-head` (h2, kind chip) | `data-title` is the short sidebar name |
+| Why / idea | `<div class="part"><h3>Why you need it</h3><p>…</p></div>`, `<p class="idea">` for the idea | |
+| Definition | `<section class="sel-frame def" data-term="Term">` with `.def-statement`, optional `.def-list`, `pre.code`, `sel-facts` | collected into the Overview automatically |
+| Watch it | `<div data-walk="w1"></div>` | `walks.w1 = {title, intro, show, steps:[{show?, say, why}]}`; `show` is the state at that step (HTML, `<mark>` the change; omitted = unchanged); fires `study:walk` with `{id, step}` |
+| Your turn | `<div data-try="t1"></div>` | `tries.t1 = {title, intro, show, steps:[{kind:"choice", ask, o, a, notes, explain, show?} or {kind:"write", ask, accept:[…], answer, explain, hint?, show?}]}`; `accept` is compared ignoring spaces, case and a final `;` |
+| Traps | `<section class="sel-frame traps">` with `.tcount` in the border and `sel-rows` of `sel-dot-bad` items | collected into the Overview |
+| Check | `<div data-mcq="m7"></div>` | `mcq.m7 = {q, o, a, why, notes:{wrongIndex:"why it's tempting but wrong"}}` |
+| Extra | `<details class="sel-disclosure"><summary>Extra: … <i class="sel-icon sel-i-chevron-down"></i></summary><div class="sel-disc-body">…</div></details>` | |
+| Bug hunt (only for errors in the source) | `section.sel-frame.gate` with `.gst`, `.q`, optional textarea, `.ga.reveal[hidden]`, `.gbtn` in the foot | textarea saved |
+| Overview | `<div id="overviewbox">` in `section#overview` | `overview = {summary}`, `recipes = [{name, steps:[…]}]` |
+| Exam practice | `#goals` (filled from `intro.goals`), `<div data-open="o1"></div>` | `open.o1 = {q, hints:[3 graded], answer, load?}` |
+| Flashcards, quiz | `section#cardbox`, `section#quizbox` | `cards = [[front, back]]` (15–25: every definition plus key facts), `final = [ids]` (12–16: section checks plus quiz-only `f*`) |
+| Progress | automatic: sidebar counts per section (checks and exercises), meter at the sidebar foot | `localStorage` under `body[data-key]`, unique per lecture |
+
+Escape `<` and `&` inside code and formulas in `STUDY` strings (`&lt;`, `&amp;`); `accept` entries may be written plainly.
 
 ## Selective V2 in a study page
 
-Read `assets/selective-v2/README.md` once (the rules), then `components/<Name>/README.md` for any part you use beyond those below. The short version, as it applies here:
+Read `assets/selective-v2/README.md` once, and `components/<Name>/README.md` for any part beyond those here. As it applies to study pages:
 
-- **The border carries the chrome.** Every block is a `sel-frame` whose title sits in its top border on the left, with state, counts or a `Meter` in the border on the right (`sel-frame-data`), plus at most icon buttons there. The body is content only. Nothing repeats the title inside. No cards, tiles, chips, badges, pills, shadows, gradients or rounded corners; dots are the only round shapes.
-- **State is a dot and a word**: `<span class="sel-data"><i class="sel-dot sel-dot-good"></i>Accepted</span>`. Use good/bad/warn/muted ring. Categories (the section modes) use data colours: Try first `--data-1`, Read first `--data-4`, Hands-on / Your turn / Review / Test `--data-5`.
-- **Few buttons.** One `good` button per widget for the action it exists for (Step, Run S, Show answer, Next question), in the frame foot. Small actions (Show hint, Try again, Shuffle, Show original slides) are `sel-action` links. Back, reset, previous and next are `sel-iconbtn`s in the border (`sel-i-undo`, `sel-i-refresh`, `sel-i-caret-left/right`). Buttons are identical at rest and fill only on hover or focus.
-- **Selection is a fill, focus is the hover wash plus a 1px inset ink line.** A picked answer row is `paper-sunken`; never box a selected thing in an outline.
-- **Page:** `sel-shell` with the `sel-side` sidebar listing the sections (each row a dot plus name, with its check count as `Data`), the progress `Meter` at the bottom, and below 1024px the phone bar (`sel-pbar`) with the title and its emerald stop plus a menu button that opens the sidebar as a full screen. The page title stands alone with `sel-stop`: no subtitle or summary line under it.
-- **Layout:** sections are `section.sec` with a `sec-head` (title type, mode `Data`, slides link). Text beside its widget is `sel-grid` with `sel-col-6` or `sel-col-7` + `sel-col-5`; prose stays within `measure`. Tables are `sel-table` (add `wrap-table` when cells hold sentences), name–value pairs are `sel-facts`, lists are `sel-rows`, sub-parts inside a frame are `sel-group` headings, warnings are `sel-notice`.
-- **Type and data:** Instrument Sans for everything, Geist Mono (`sel-num`, or the page's `.m` / `.mw` / `.formula`) for numbers, codes, formulas, configurations. Labels are sentence case and never smaller than 14px.
-- **Diagrams and widgets** follow the chart rules: 1px lines in `ink-muted` or `ink`, text in Geist Mono or Instrument Sans at 13.5–14px, the active thing in `accent` with an `accent-tint` fill, no shadows. Draw SVG at a fixed viewBox inside `.scroll` with a `min-width`, so a phone scrolls it sideways rather than shrinking the text.
-- **Colours are tokens only** (`--paper`, `--ink`, `--ink-muted`, `--line`, `--line-strong`, `--accent`, `--accent-tint`, `--paper-sunken`, `--hover`, `--danger`, `--warning`, `--data-1…12`). Never write a hex value. Light and dark both come from the tokens; the template's first script follows the viewer's theme.
-- **Fonts** load from Google Fonts (Instrument Sans 400/700, Geist Mono 400); `prepare_site.py` strips the local `@font-face` rules so nothing 404s. The `.woff` files in `assets/selective-v2/fonts/` are for other uses. The icon SVGs in `assets/selective-v2/assets/Icons/` are for places that can't use the CSS masks.
-- **Not the Selective logo.** A study page is not the Selective product, so it is named in `display` type with the `sel-stop`, and the sidebar top shows the topic and course in text.
-- **Hidden means hidden.** The template sets `[hidden]{display:none!important}` because several system classes set `display`; keep it, or answers show before they are asked for.
+- **The border carries the chrome.** Every block is a `sel-frame`: title in the top border on the left, state, counts or a `Meter` on the right, icon buttons last. The body is content only. No cards, chips, badges, shadows, gradients or rounded corners; dots are the only round shapes.
+- **One reading column** (`.sel-page>*` is 860px wide). Don't put text and a widget side by side; the widget follows the text that introduces it.
+- **State is a dot and a word**: `<span class="sel-data"><i class="sel-dot sel-dot-good"></i>Accepted</span>`.
+- **Few buttons.** One `good` button per frame for its action (Next step, Check, Start the quiz), in the frame foot. Small actions (Show a hint, Show all steps, Try again, Show original slides) are `sel-action` links. Previous/next/reset are `sel-iconbtn`s in the border. Buttons look the same at rest and fill only on hover or focus.
+- **Selection is a fill; focus is the hover wash plus a 1px inset ink line.**
+- **Page shell:** `sel-shell` with the `sel-side` section list and progress meter; below 1024px the phone bar and full-screen menu. The page title stands alone with `sel-stop`, no subtitle.
+- **Type:** Instrument Sans for text, Geist Mono for code, formulas, numbers (`.m`, `.mw`, `.formula`, `pre.code`, `sel-num`). Labels sentence case, never under 14px. Text within `measure`.
+- **Widgets and diagrams:** 1px lines in `ink-muted` or `ink`, labels at 13.5–14px, the active thing in `accent` on `accent-tint`, SVG at a fixed viewBox inside `.scroll` with a `min-width`.
+- **Tokens only** for colour, never a hex value; light and dark both come from the tokens.
+- **Fonts** load from Google Fonts; `prepare_site.py` strips the local `@font-face` rules.
+- **Not the Selective logo**: the page is named in `display` type with the `sel-stop`.
+- **Hidden means hidden**: keep `[hidden]{display:none!important}` from the template, or answers show early.
 
 If the user asks for a different style for one page, follow them for that page; Selective V2 stays the default.
 
-## Component reference (all rendered by CORE JS from `window.STUDY`)
-
-| Need | Markup | Data |
-|---|---|---|
-| Check after an idea | `<div class="sel-col-6" data-mcq="m7"></div>` | `mcq.m7 = {q, o:[…], a:index, why, notes:{wrongIndex:"why this is tempting but wrong"}}` |
-| Predict, then reveal | `section.sel-frame.gate` with `.gst` in the border, `.q`, optional `sel-field` textarea, `.ga.reveal[hidden]`, and a `.gbtn` in the foot (copy it from the template) | textarea saved automatically |
-| Exam-style question | `<div data-open="o1"></div>` | `open.o1 = {q, hints:[3 graded], answer:html, load?:key}` (`load` calls `window.STUDY_LOAD(key)`, e.g. to load the answer into a simulator) |
-| Learning goals | `<label class="sel-check"><input type="checkbox" data-g="g1"><i class="sel-box"></i><span>…</span></label>` inside `#goals` | saved automatically, count in `#goal-st` |
-| Flashcards | `<section class="sel-frame" id="cardbox"></section>` | `cards = [[front, back], …]`, 15–25 |
-| Final quiz | `<section class="sel-frame" id="quizbox"></section>` | `final = [ids]`, 12–16: about 10 section checks plus 4–6 quiz-only `f*` questions |
-| Slides | `data-pages="8,9"` on the section | `slides/p08.webp` … |
-| Progress | automatic: sidebar counts per section, meter at the sidebar foot | `localStorage` under `body[data-key]`; use a unique key per lecture |
-
 ## Writing good questions
 
-- MCQ distractors are **real misconceptions** (wrong direction, off by one, confusing two definitions, the tempting overgeneralisation). Each one gets a `notes` entry saying why it's wrong. Vary the position of the right answer; it's never always B.
-- `why` explains the reasoning, not just the fact, and points to the widget where the learner can see it.
-- Predict gates ask for something the learner can genuinely work out before reading: the next step, the output, what breaks.
+- Distractors are **real misconceptions** (wrong direction, off by one, confusing two definitions, the tempting overgeneralisation), each with a `notes` entry saying why it's wrong. Vary the position of the right answer.
+- `why` and `explain` give the reasoning, not just the fact, and point back to the idea or the definition.
+- Your-turn exercises mirror the walkthrough's steps on a new example, so the learner practises the method, not the answer they just saw.
 - Open questions mirror the course's exam style (construct, prove, explain, trace). Hints go from a nudge to a near-method. The model answer is written as a full-marks answer.
-- Include at least one trace or "run it yourself" exercise whose answer you generated with your engine, not by hand.
 
 ## Widgets worth building, by kind of topic
 
-The example's topic script has a reusable state-diagram drawer (`build`, `geom`, `draw`), a tape renderer and a step/run/back simulator with predict mode (`makeSim`); copy them when the topic has machines or graphs.
-
-- Machines and automata (DFA, PDA, TM): diagram plus simulator with a tape or stack, predict-next-configuration mode and an input field. Drive everything from one machine definition, so the diagram labels *are* the transition table.
-- Encodings and data structures: a live encoder with coloured, labelled segments (data colours), plus a validity checker the learner can try to break, its checks as `sel-rows` with good/bad dots.
-- Algorithms (graph search, marking, sorting, DP): a step button in the frame foot that shows the state after each round, a prediction asked first (`sel-radio`), the log as `sel-rows`.
-- Proofs and constructions: a step-through where each step reveals the next line and asks "why is this allowed?".
-- Formulas and functions: `sel-field` inputs driving a plot, with the worked computation shown live in `sel-facts`.
-- Comparisons between models or variants: a `sel-table`, plus a small widget showing *why* a naive conversion fails (like the stay-put L-then-R trap in the example).
+- Machines and automata: diagram plus simulator with a tape or stack, a predict-next-configuration mode and an input field (`references/widgets-turing-machines.html` has `build`, `geom`, `draw`, `tapeHTML` and `makeSim`).
+- Programs and loops: a tracer that steps through iterations and shows variables and whether each invariant holds.
+- Algorithms (search, marking, sorting, DP): a step button that shows the state after each round.
+- Encodings and data structures: a live encoder with labelled segments, plus a checker the learner can try to break.
+- Formulas and functions: `sel-field` inputs driving a plot, with the worked computation in `sel-facts`.
 
 ## Rules
 
-- Keep the learner's materials accurate: quote definitions exactly and keep the lecture's notation (state names, symbols, slide numbers as printed).
+- Keep the course's notation and wording in definitions; quote them exactly.
 - Don't embed photographs of real people, even from the slides. Logos and campus photos from a title slide aren't needed either.
 - One `index.html` plus `ds/` and its slide images. No outside requests except Google Fonts and pinned cdnjs libraries.
 - Progress lives only in the viewer's browser; say so in the footer.
-- For a whole course or several lectures, make one page per lecture (each with its own `data-key`) rather than one giant page, unless the user asks for a combined revision page. In that case, sample the most exam-relevant material per lecture and keep the coverage map.
+- For several lectures, make one page per lecture (each with its own `data-key`), unless the user asks for a combined revision page; then sample the most exam-relevant material per lecture and keep the coverage map.

@@ -1,9 +1,11 @@
 # Study Artifact
 
-A Claude plugin that turns a lecture, a handout or a set of slides into one interactive study page that you
-work through instead of re-reading the slides. Every slide is covered; each idea comes with a predict-first
-question or a working simulator, a check with explanations, and the original slides one click away. It ends
-with exam-style questions (hints you open one at a time, then a model answer), flashcards and a final quiz.
+A Claude plugin that turns a lecture, a handout or a set of slides into one interactive study page that
+teaches you the material instead of repeating the slides. Every concept goes the same way: why you need it,
+the idea in plain words, the exact definition, a worked example narrated step by step (what happens and why),
+then one you do yourself, the traps, and a short check. The page ends with an overview of every definition,
+method and trap, exam-style questions (hints you open one at a time, then a model answer), flashcards and a
+final quiz. The original slides are one click away in every section.
 Pages are built in the **Selective V2** design system, which lives in this repository.
 
 ## Install
@@ -43,13 +45,13 @@ Your answers, attempts and progress are saved in your browser only.
 
 | Path | What it is |
 |---|---|
-| `skills/study-artifact/SKILL.md` | The instructions Claude follows: finding and reading the material, planning sections, building the page in Selective V2, verifying the content, checking and publishing. |
-| `skills/study-artifact/assets/template.html` | The page shell: sidebar of sections, phone bar and menu, predict gates, checks, open questions, flashcards, final quiz and progress, with sample data. |
+| `skills/study-artifact/SKILL.md` | The instructions Claude follows: finding and reading the material, planning how to teach each concept, writing so it teaches, building the page in Selective V2, verifying every example, checking and publishing. |
+| `skills/study-artifact/assets/template.html` | The page shell and worked example: at a glance, concept sections (why, idea, definition, narrated walkthrough, your turn, traps, check, extra), the automatic overview, exam practice, flashcards, quiz and progress, with sample content on loop invariants. |
 | `skills/study-artifact/assets/selective-v2/` | The complete Selective V2 design system: rules (`README.md`), tokens for light and dark, `components/` (CSS, React bundle, scrollbar script, a README and preview per component), `layout.css`, 321 icons (`icons.json` and SVGs), fonts. |
 | `skills/study-artifact/scripts/render_slides.py` | Turns a PDF or PowerPoint into text, page renders for Claude to look at, contact sheets and web images for the page. |
 | `skills/study-artifact/scripts/prepare_site.py` | Copies Selective V2 into a page's folder, trimmed to the icons the page uses. |
 | `skills/study-artifact/scripts/check_page.py` | A headless browser check: console errors, sideways scroll on a phone, answers visible before they are asked for, and screenshots in light, dark and phone. |
-| `skills/study-artifact/references/example-turing-machines.html` | The worked example (Automata, lecture 9: Turing machines), the quality bar for every page. |
+| `skills/study-artifact/references/widgets-turing-machines.html` | An older page (Automata, lecture 9) kept for its widget code: state-diagram drawer, tape and simulator. Its page structure is outdated. |
 
 ## Requirements
 

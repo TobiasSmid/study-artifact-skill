@@ -9,7 +9,7 @@
     {
       "name": "study-artifact",
       "source": "./",
-      "description": "Interactive study pages from lectures, handouts and slides: every slide covered, predict-first exercises, simulators, checks, exam-style questions with hints, flashcards and a final quiz, built in the Selective V2 design system."
+      "description": "Interactive study pages that teach a lecture step by step: for every concept why you need it, the idea, the exact definition, a narrated worked example, one you do yourself, traps and a check; then an overview, exam practice, flashcards and a quiz. Built in the Selective V2 design system."
     }
   ]
 }
